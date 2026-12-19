@@ -8,8 +8,9 @@ import {
 } from '../../data/mockData';
 import type { NavModule } from '../../types/falcon';
 import { cn } from '../../utils/format';
+import { WorldGlobeCanvas } from './WorldGlobeCanvas';
 
-type LayerTab = 'stack' | 'health' | 'signals';
+type LayerTab = 'world' | 'stack' | 'health' | 'signals';
 
 interface LayerDef {
   id: string;
@@ -63,8 +64,8 @@ export function PlatformLayersCard({
 }: {
   onNavigate: (mod: NavModule) => void;
 }) {
-  const [tab, setTab] = useState<LayerTab>('stack');
-  const [activeLayerId, setActiveLayerId] = useState<string>('logs');
+  const [tab, setTab] = useState<LayerTab>('world');
+  const [activeLayerId, setActiveLayerId] = useState<string>('infra');
 
   const healthyServices = MONITORED_SERVICES.filter((s) => s.status === 'Healthy').length;
   const activeIncidents = INCIDENTS.filter((i) => i.status !== 'Resolved').length;
@@ -386,6 +387,7 @@ export function PlatformLayersCard({
           <div className="relative z-10 inline-flex rounded-full border border-white/10 bg-white/[0.06] p-1">
             {(
               [
+                { id: 'world', label: 'World' },
                 { id: 'stack', label: 'Strata' },
                 { id: 'health', label: 'Health' },
                 { id: 'signals', label: 'Signals' },
@@ -396,7 +398,7 @@ export function PlatformLayersCard({
                 type="button"
                 onClick={() => {
                   setTab(t.id);
-                  setActiveLayerId('');
+                  setActiveLayerId(t.id === 'world' ? 'infra' : '');
                 }}
                 className={cn(
                   'rounded-full px-3.5 py-1 text-xs font-semibold transition-all cursor-pointer',
@@ -410,14 +412,20 @@ export function PlatformLayersCard({
             ))}
           </div>
 
-          {/* Ambient Radial Glow behind the diamond stack */}
+          {/* Ambient Radial Glow behind the visualization */}
           <div
             className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-3xl"
             style={{ background: `radial-gradient(circle, ${activeLayer.color} 0%, transparent 70%)` }}
           />
 
-          {/* Isometric SVG Stack */}
-          <div className="relative mt-2 w-full overflow-x-auto">
+          {/* Animated 3D World Globe OR Isometric Diamond Stack */}
+          {tab === 'world' ? (
+            <WorldGlobeCanvas
+              activeLayerId={activeLayer.id}
+              onSelectLayer={(id) => setActiveLayerId(id)}
+            />
+          ) : (
+            <div className="relative mt-2 w-full overflow-x-auto">
             <svg
               viewBox="0 0 640 405"
               className="mx-auto h-auto w-full max-w-[660px] select-none"
@@ -621,7 +629,8 @@ export function PlatformLayersCard({
                 );
               })}
             </svg>
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Right: Horizontal Layer Bars + Active Detail */}
