@@ -78,13 +78,13 @@ function renderServiceMetricsCell(svc: MonitoredService) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
         <span>
           <span className="text-[#64748B]">Latency:</span>{' '}
-          <strong className={m.latencyP95Ms > 500 ? 'text-[#B45309]' : 'text-[#0D121F]'}>
+          <strong className={m.latencyP95Ms > 500 ? 'text-[#B45309]' : 'text-[#2C1421]'}>
             {m.latencyP95Ms} ms
           </strong>
         </span>
         <span>
           <span className="text-[#64748B]">RPS:</span>{' '}
-          <strong className="text-[#0D121F]">{formatNumber(m.requestRateRps)}</strong>
+          <strong className="text-[#2C1421]">{formatNumber(m.requestRateRps)}</strong>
         </span>
         <span>
           <span className="text-[#64748B]">Errors:</span>{' '}
@@ -101,17 +101,17 @@ function renderServiceMetricsCell(svc: MonitoredService) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
         <span>
           <span className="text-[#64748B]">Active Conns:</span>{' '}
-          <strong className="text-[#0D121F]">{m.activeConnections}</strong>
+          <strong className="text-[#2C1421]">{m.activeConnections}</strong>
         </span>
         <span>
           <span className="text-[#64748B]">Pool Util:</span>{' '}
-          <strong className={m.poolUtilizationPct >= 85 ? 'text-[#DC2626]' : 'text-[#0D121F]'}>
+          <strong className={m.poolUtilizationPct >= 85 ? 'text-[#DC2626]' : 'text-[#2C1421]'}>
             {m.poolUtilizationPct}%
           </strong>
         </span>
         <span>
           <span className="text-[#64748B]">Query Latency:</span>{' '}
-          <strong className={m.queryLatencyMs > 150 ? 'text-[#B45309]' : 'text-[#0D121F]'}>
+          <strong className={m.queryLatencyMs > 150 ? 'text-[#B45309]' : 'text-[#2C1421]'}>
             {m.queryLatencyMs} ms
           </strong>
         </span>
@@ -124,13 +124,13 @@ function renderServiceMetricsCell(svc: MonitoredService) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
         <span>
           <span className="text-[#64748B]">Lag:</span>{' '}
-          <strong className={m.processingLagSec > 300 ? 'text-[#DC2626]' : 'text-[#0D121F]'}>
+          <strong className={m.processingLagSec > 300 ? 'text-[#DC2626]' : 'text-[#2C1421]'}>
             {m.processingLagSec}s
           </strong>
         </span>
         <span>
           <span className="text-[#64748B]">Backlog:</span>{' '}
-          <strong className={m.queueBacklog > 5000 ? 'text-[#B45309]' : 'text-[#0D121F]'}>
+          <strong className={m.queueBacklog > 5000 ? 'text-[#B45309]' : 'text-[#2C1421]'}>
             {formatNumber(m.queueBacklog)}
           </strong>
         </span>
@@ -149,11 +149,11 @@ function renderServiceMetricsCell(svc: MonitoredService) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
         <span>
           <span className="text-[#64748B]">CPU:</span>{' '}
-          <strong className="text-[#0D121F]">{m.cpuPct}%</strong>
+          <strong className="text-[#2C1421]">{m.cpuPct}%</strong>
         </span>
         <span>
           <span className="text-[#64748B]">Memory:</span>{' '}
-          <strong className="text-[#0D121F]">{m.memoryPct}%</strong>
+          <strong className="text-[#2C1421]">{m.memoryPct}%</strong>
         </span>
         <span>
           <span className="text-[#64748B]">Availability:</span>{' '}
@@ -169,13 +169,13 @@ function getSeriesMeta(type: ServiceType) {
   switch (type) {
     case 'Application':
       return [
-        { key: 'primary', label: 'p95 Latency (ms)', color: '#0038FF' },
+        { key: 'primary', label: 'p95 Latency (ms)', color: '#A84A71' },
         { key: 'secondary', label: 'Request Rate (req/s)', color: '#10B981' },
         { key: 'tertiary', label: 'Error Rate (%)', color: '#EF4444' },
       ] as const;
     case 'Database':
       return [
-        { key: 'primary', label: 'Active Connections', color: '#0038FF' },
+        { key: 'primary', label: 'Active Connections', color: '#A84A71' },
         { key: 'secondary', label: 'Pool Utilization (%)', color: '#F59E0B' },
         { key: 'tertiary', label: 'Query Latency (ms)', color: '#6366F1' },
       ] as const;
@@ -187,7 +187,7 @@ function getSeriesMeta(type: ServiceType) {
       ] as const;
     case 'Infrastructure':
       return [
-        { key: 'primary', label: 'CPU Utilization (%)', color: '#0038FF' },
+        { key: 'primary', label: 'CPU Utilization (%)', color: '#A84A71' },
         { key: 'secondary', label: 'Memory Utilization (%)', color: '#10B981' },
         { key: 'tertiary', label: 'Availability (%)', color: '#0EA5E9' },
       ] as const;
@@ -282,7 +282,7 @@ export function LiveMonitoring({
       key: 'cpu' as const,
       unit: '%',
       value: `${latestPoint.cpu}%`,
-      color: '#0038FF',
+      color: '#A84A71',
       gradId: 'gradCpu',
       icon: Cpu,
       domain: [0, 100] as [number, number],
@@ -325,7 +325,7 @@ export function LiveMonitoring({
       <section className="card-surface flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Time Range */}
-          <div className="inline-flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
+          <div className="inline-flex items-center rounded-xl border border-[#F2DFD5] bg-[#FDF1E8] p-0.5">
             {TIME_RANGES.map((tr) => (
               <button
                 key={tr.value}
@@ -334,8 +334,8 @@ export function LiveMonitoring({
                 className={cn(
                   'rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
                   timeRange === tr.value
-                    ? 'bg-[#0038FF] text-white shadow-xs'
-                    : 'text-[#475569] hover:text-[#0D121F]',
+                    ? 'bg-[#A84A71] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#2C1421]',
                 )}
               >
                 {tr.label}
@@ -344,12 +344,12 @@ export function LiveMonitoring({
           </div>
 
           {/* Environment Filter */}
-          <label className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs">
+          <label className="inline-flex items-center gap-2 rounded-xl border border-[#F2DFD5] bg-white px-3 py-1.5 text-xs">
             <span className="font-medium text-[#64748B]">Env</span>
             <select
               value={environment}
               onChange={(e) => setEnvironment(e.target.value as EnvironmentFilter)}
-              className="bg-transparent font-semibold text-[#0D121F] focus:outline-none cursor-pointer"
+              className="bg-transparent font-semibold text-[#2C1421] focus:outline-none cursor-pointer"
             >
               <option value="all">All Environments</option>
               <option value="production">Production</option>
@@ -374,7 +374,7 @@ export function LiveMonitoring({
               'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
               autoRefresh
                 ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]'
-                : 'border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0D121F]',
+                : 'border-[#F2DFD5] bg-white text-[#475569] hover:text-[#2C1421]',
             )}
           >
             {autoRefresh ? (
@@ -393,7 +393,7 @@ export function LiveMonitoring({
           <button
             type="button"
             onClick={triggerManualRefresh}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0D121F] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F2DFD5] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C1421] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
             aria-label="Refresh telemetry snapshot"
           >
             <RefreshCw className={cn('h-3.5 w-3.5', refreshing && 'animate-spin')} />
@@ -408,8 +408,8 @@ export function LiveMonitoring({
           label="Total Services"
           value={envServices.length}
           sublabel={environment === 'all' ? 'All environments' : `Filtered: ${environment}`}
-          accentColor="#0038FF"
-          icon={<Server className="h-4 w-4 text-[#0038FF]" />}
+          accentColor="#A84A71"
+          icon={<Server className="h-4 w-4 text-[#A84A71]" />}
         />
         <KpiCard
           label="Healthy Services"
@@ -442,20 +442,20 @@ export function LiveMonitoring({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <Eyebrow>Infrastructure Performance · {timeRange} Window</Eyebrow>
-            <h2 className="font-display mt-1 text-lg font-bold text-[#0D121F]">
+            <h2 className="font-display mt-1 text-lg font-bold text-[#2C1421]">
               {infraView === 'cluster' ? 'Cluster-Level Telemetry' : 'Node-Level Breakdown'}
             </h2>
           </div>
 
-          <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-white p-0.5 shadow-2xs">
+          <div className="inline-flex rounded-xl border border-[#F2DFD5] bg-white p-0.5 shadow-2xs">
             <button
               type="button"
               onClick={() => setInfraView('cluster')}
               className={cn(
                 'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
                 infraView === 'cluster'
-                  ? 'bg-[#0A0F24] text-white'
-                  : 'text-[#64748B] hover:text-[#0D121F]',
+                  ? 'bg-[#2C1421] text-white'
+                  : 'text-[#64748B] hover:text-[#2C1421]',
               )}
             >
               Cluster View
@@ -466,8 +466,8 @@ export function LiveMonitoring({
               className={cn(
                 'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
                 infraView === 'node'
-                  ? 'bg-[#0A0F24] text-white'
-                  : 'text-[#64748B] hover:text-[#0D121F]',
+                  ? 'bg-[#2C1421] text-white'
+                  : 'text-[#64748B] hover:text-[#2C1421]',
               )}
             >
               Node Breakdown ({envNodes.length})
@@ -490,11 +490,11 @@ export function LiveMonitoring({
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
-                        <h3 className="text-sm font-semibold text-[#0D121F]">{ch.title}</h3>
+                        <h3 className="text-sm font-semibold text-[#2C1421]">{ch.title}</h3>
                         <p className="text-[11px] text-[#64748B]">Simulated demo series (UTC)</p>
                       </div>
                     </div>
-                    <p className="font-display tabular-nums text-xl font-bold text-[#0D121F]">
+                    <p className="font-display tabular-nums text-xl font-bold text-[#2C1421]">
                       {ch.value}
                     </p>
                   </div>
@@ -507,7 +507,7 @@ export function LiveMonitoring({
                             <stop offset="95%" stopColor={ch.color} stopOpacity={0.01} />
                           </linearGradient>
                         </defs>
-                        <CartesianGrid stroke="#EEF2F7" strokeDasharray="3 3" vertical={false} />
+                        <CartesianGrid stroke="#FDF1E8" strokeDasharray="3 3" vertical={false} />
                         <XAxis
                           dataKey="time"
                           tick={{ fontSize: 10, fill: '#64748B' }}
@@ -523,7 +523,7 @@ export function LiveMonitoring({
                         <Tooltip
                           contentStyle={{
                             borderRadius: '10px',
-                            border: '1px solid #E2E8F0',
+                            border: '1px solid #F2DFD5',
                             fontSize: '12px',
                             boxShadow: '0 10px 25px -10px rgba(10,15,36,0.18)',
                           }}
@@ -550,7 +550,7 @@ export function LiveMonitoring({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
+                  <tr className="border-b border-[#F2DFD5] bg-[#FDF1E8] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                     <th className="px-5 py-3">Node</th>
                     <th className="px-4 py-3">Cluster / Zone</th>
                     <th className="px-4 py-3">Status</th>
@@ -561,17 +561,17 @@ export function LiveMonitoring({
                     <th className="px-5 py-3">Pods</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF2F7] text-[12.5px]">
+                <tbody className="divide-y divide-[#FDF1E8] text-[12.5px]">
                   {envNodes.map((node) => (
-                    <tr key={node.nodeId} className="hover:bg-[#F5F7FD] transition-colors">
+                    <tr key={node.nodeId} className="hover:bg-[#FDF1E8] transition-colors">
                       <td className="px-5 py-3.5">
-                        <p className="font-mono-tabular font-semibold text-[#0D121F]">{node.nodeId}</p>
+                        <p className="font-mono-tabular font-semibold text-[#2C1421]">{node.nodeId}</p>
                         <div className="mt-1">
                           <EnvTag env={node.environment} />
                         </div>
                       </td>
                       <td className="px-4 py-3.5 text-xs text-[#475569]">
-                        <p className="font-medium text-[#0D121F]">{node.cluster}</p>
+                        <p className="font-medium text-[#2C1421]">{node.cluster}</p>
                         <p className="font-mono-tabular text-[11px] text-[#64748B]">{node.zone}</p>
                       </td>
                       <td className="px-4 py-3.5">
@@ -585,7 +585,7 @@ export function LiveMonitoring({
                           <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
                             <span>{metric.val}%</span>
                           </div>
-                          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF2F7]">
+                          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#FDF1E8]">
                             <div
                               className={cn(
                                 'h-full rounded-full',
@@ -593,17 +593,17 @@ export function LiveMonitoring({
                                   ? 'bg-[#EF4444]'
                                   : metric.val >= metric.warn
                                   ? 'bg-[#F59E0B]'
-                                  : 'bg-[#0038FF]',
+                                  : 'bg-[#A84A71]',
                               )}
                               style={{ width: `${metric.val}%` }}
                             />
                           </div>
                         </td>
                       ))}
-                      <td className="px-4 py-3.5 font-mono-tabular text-xs text-[#0D121F]">
+                      <td className="px-4 py-3.5 font-mono-tabular text-xs text-[#2C1421]">
                         {formatNumber(node.networkMbps)} Mbps
                       </td>
-                      <td className="px-4 py-3.5 font-mono-tabular text-xs text-[#0D121F]">
+                      <td className="px-4 py-3.5 font-mono-tabular text-xs text-[#2C1421]">
                         {node.disk}%
                       </td>
                       <td className="px-5 py-3.5 font-mono-tabular text-xs text-[#475569]">
@@ -620,18 +620,18 @@ export function LiveMonitoring({
 
       {/* Unified Service Health Table (ONE single searchable list) */}
       <section className="card-surface overflow-hidden">
-        <div className="border-b border-[#E2E8F0] px-5 py-4 sm:px-6">
+        <div className="border-b border-[#F2DFD5] px-5 py-4 sm:px-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <Eyebrow dotColor="#10B981">Unified Service Health</Eyebrow>
-              <h2 className="font-display mt-1 text-lg font-bold text-[#0D121F]">
+              <h2 className="font-display mt-1 text-lg font-bold text-[#2C1421]">
                 All Monitored Services
               </h2>
               <p className="mt-0.5 text-xs text-[#64748B]">
                 Click any service row to inspect detailed metrics, metadata, and correlated alerts.
               </p>
             </div>
-            <span className="font-mono-tabular rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
+            <span className="font-mono-tabular rounded-full border border-[#F2DFD5] bg-[#FDF1E8] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
               {filteredServices.length} / {envServices.length} shown
             </span>
           </div>
@@ -645,7 +645,7 @@ export function LiveMonitoring({
                 value={serviceSearch}
                 onChange={(e) => setServiceSearch(e.target.value)}
                 placeholder="Search service, cluster, or owner..."
-                className="w-full rounded-xl border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-xs text-[#0D121F] placeholder:text-[#94A3B8] focus:border-[#0038FF] focus:outline-none focus:ring-2 focus:ring-[#0038FF]/15"
+                className="w-full rounded-xl border border-[#E6C7BA] bg-white py-2 pl-9 pr-3 text-xs text-[#2C1421] placeholder:text-[#94A3B8] focus:border-[#A84A71] focus:outline-none focus:ring-2 focus:ring-[#A84A71]/15"
               />
             </div>
 
@@ -658,8 +658,8 @@ export function LiveMonitoring({
                   className={cn(
                     'rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer',
                     typeFilter === t
-                      ? 'border-[#0038FF] bg-[#0038FF] text-white'
-                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1] hover:text-[#0D121F]',
+                      ? 'border-[#A84A71] bg-[#A84A71] text-white'
+                      : 'border-[#F2DFD5] bg-white text-[#475569] hover:border-[#E6C7BA] hover:text-[#2C1421]',
                   )}
                 >
                   {t === 'all' ? 'All Types' : t}
@@ -670,7 +670,7 @@ export function LiveMonitoring({
             <select
               value={healthFilter}
               onChange={(e) => setHealthFilter(e.target.value as 'all' | HealthStatus)}
-              className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+              className="rounded-xl border border-[#E6C7BA] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
               aria-label="Filter by health status"
             >
               {HEALTH_FILTERS.map((h) => (
@@ -699,7 +699,7 @@ export function LiveMonitoring({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
+                <tr className="border-b border-[#F2DFD5] bg-[#FDF1E8] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                   <th className="px-6 py-3">Service Name</th>
                   <th className="px-4 py-3">Service Type</th>
                   <th className="px-4 py-3">Health Status</th>
@@ -707,16 +707,16 @@ export function LiveMonitoring({
                   <th className="px-6 py-3 text-right">Last Updated (UTC)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7] text-[13px]">
+              <tbody className="divide-y divide-[#FDF1E8] text-[13px]">
                 {filteredServices.map((svc) => (
                   <tr
                     key={svc.id}
                     onClick={() => setSelectedService(svc)}
-                    className="group cursor-pointer hover:bg-[#F5F7FD] transition-colors"
+                    className="group cursor-pointer hover:bg-[#FDF1E8] transition-colors"
                   >
                     <td className="px-6 py-3.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono-tabular text-[13px] font-semibold text-[#0D121F] group-hover:text-[#0038FF] transition-colors">
+                        <span className="font-mono-tabular text-[13px] font-semibold text-[#2C1421] group-hover:text-[#A84A71] transition-colors">
                           {svc.name}
                         </span>
                         <EnvTag env={svc.environment} />
@@ -745,10 +745,10 @@ export function LiveMonitoring({
 
       {/* Live Alerts & Anomalies */}
       <section className="card-surface overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2DFD5] px-6 py-4">
           <div>
             <Eyebrow dotColor="#F97316">Live Alerts & Anomalies</Eyebrow>
-            <h2 className="font-display mt-1 text-base font-bold text-[#0D121F]">
+            <h2 className="font-display mt-1 text-base font-bold text-[#2C1421]">
               Detected Signals
             </h2>
           </div>
@@ -768,7 +768,7 @@ export function LiveMonitoring({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
+                <tr className="border-b border-[#F2DFD5] bg-[#FDF1E8] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                   <th className="px-6 py-3">Severity</th>
                   <th className="px-4 py-3">Type</th>
                   <th className="px-4 py-3">Affected Service</th>
@@ -777,9 +777,9 @@ export function LiveMonitoring({
                   <th className="px-6 py-3 text-right">Related Incident</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7] text-[12.5px]">
+              <tbody className="divide-y divide-[#FDF1E8] text-[12.5px]">
                 {envAlerts.map((alert) => (
-                  <tr key={alert.id} className="hover:bg-[#FAFBFD] transition-colors">
+                  <tr key={alert.id} className="hover:bg-[#FFFBF4] transition-colors">
                     <td className="px-6 py-3.5">
                       <SeverityBadge severity={alert.severity} />
                     </td>
@@ -789,13 +789,13 @@ export function LiveMonitoring({
                           'inline-flex rounded-md border px-2 py-0.5 text-[10.5px] font-semibold',
                           alert.kind === 'Anomaly'
                             ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]'
-                            : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]',
+                            : 'border-[#F2DFD5] bg-[#FDF1E8] text-[#334155]',
                         )}
                       >
                         {alert.kind}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 font-mono-tabular text-xs font-semibold text-[#0D121F] whitespace-nowrap">
+                    <td className="px-4 py-3.5 font-mono-tabular text-xs font-semibold text-[#2C1421] whitespace-nowrap">
                       {alert.affectedService}
                     </td>
                     <td className="px-4 py-3.5 font-mono-tabular text-xs text-[#64748B] whitespace-nowrap">
@@ -809,7 +809,7 @@ export function LiveMonitoring({
                         <button
                           type="button"
                           onClick={() => onOpenIncident(alert.relatedIncidentId!)}
-                          className="font-mono-tabular rounded-lg border border-[#C7D7FE] bg-[#EBF0FF] px-2.5 py-1 text-[11px] font-semibold text-[#0038FF] hover:bg-[#0038FF] hover:text-white transition-colors cursor-pointer"
+                          className="font-mono-tabular rounded-lg border border-[#FBC3A2] bg-[#FCECF0] px-2.5 py-1 text-[11px] font-semibold text-[#A84A71] hover:bg-[#A84A71] hover:text-white transition-colors cursor-pointer"
                         >
                           {alert.relatedIncidentId}
                         </button>
@@ -856,19 +856,19 @@ function ServiceDetailDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-[#0A0F24]/50 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#2C1421]/50 backdrop-blur-[2px]"
         onClick={onClose}
       />
-      <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl border-l border-[#E2E8F0]">
+      <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl border-l border-[#F2DFD5]">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] bg-[#FAFBFD] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#F2DFD5] bg-[#FFFBF4] px-6 py-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <ServiceTypeBadge type={service.type} />
               <HealthBadge status={service.status} />
               <EnvTag env={service.environment} />
             </div>
-            <h2 className="font-mono-tabular mt-2.5 text-xl font-bold text-[#0D121F] truncate">
+            <h2 className="font-mono-tabular mt-2.5 text-xl font-bold text-[#2C1421] truncate">
               {service.name}
             </h2>
             <p className="mt-1 text-xs text-[#64748B]">
@@ -878,7 +878,7 @@ function ServiceDetailDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] hover:text-[#0D121F] cursor-pointer"
+            className="rounded-lg border border-[#F2DFD5] bg-white p-2 text-[#64748B] hover:text-[#2C1421] cursor-pointer"
             aria-label="Close service details"
           >
             <X className="h-4 w-4" />
@@ -890,7 +890,7 @@ function ServiceDetailDrawer({
           {/* Current snapshot summary */}
           <div>
             <Eyebrow>Current Performance Snapshot</Eyebrow>
-            <div className="mt-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+            <div className="mt-3 rounded-xl border border-[#F2DFD5] bg-[#FDF1E8] p-4">
               {renderServiceMetricsCell(service)}
               <p className="font-mono-tabular mt-2 text-[10.5px] text-[#64748B]">
                 Last updated: {formatUtc(service.lastUpdated)} · Read-only telemetry
@@ -902,8 +902,8 @@ function ServiceDetailDrawer({
           <div className="space-y-4">
             <Eyebrow>Detailed Metrics Trend (UTC)</Eyebrow>
             {seriesMeta.map((sm) => (
-              <div key={sm.key} className="rounded-xl border border-[#E2E8F0] p-4">
-                <p className="text-xs font-semibold text-[#0D121F]">{sm.label}</p>
+              <div key={sm.key} className="rounded-xl border border-[#F2DFD5] p-4">
+                <p className="text-xs font-semibold text-[#2C1421]">{sm.label}</p>
                 <div className="mt-2 h-[120px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={service.series} margin={{ top: 6, right: 6, left: -20, bottom: 0 }}>
@@ -913,13 +913,13 @@ function ServiceDetailDrawer({
                           <stop offset="95%" stopColor={sm.color} stopOpacity={0.01} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid stroke="#EEF2F7" strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid stroke="#FDF1E8" strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="time" tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fontSize: 10, fill: '#64748B' }} axisLine={false} tickLine={false} />
                       <Tooltip
                         contentStyle={{
                           borderRadius: '8px',
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid #F2DFD5',
                           fontSize: '11px',
                         }}
                         labelFormatter={(lbl) => `${lbl} UTC`}
@@ -949,7 +949,7 @@ function ServiceDetailDrawer({
                 {relatedAlerts.map((a) => (
                   <div
                     key={a.id}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-3 text-xs"
+                    className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-3 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <SeverityBadge severity={a.severity} />
@@ -976,11 +976,11 @@ function ServiceDetailDrawer({
                     key={inc.id}
                     type="button"
                     onClick={() => onOpenIncident(inc.id)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-3 text-left hover:border-[#0038FF] transition-colors cursor-pointer"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#F2DFD5] bg-white p-3 text-left hover:border-[#A84A71] transition-colors cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <p className="font-mono-tabular text-[11px] font-bold text-[#0038FF]">{inc.id}</p>
-                      <p className="mt-0.5 text-xs font-semibold text-[#0D121F] truncate">{inc.title}</p>
+                      <p className="font-mono-tabular text-[11px] font-bold text-[#A84A71]">{inc.id}</p>
+                      <p className="mt-0.5 text-xs font-semibold text-[#2C1421] truncate">{inc.title}</p>
                     </div>
                     <SeverityBadge severity={inc.severity} />
                   </button>

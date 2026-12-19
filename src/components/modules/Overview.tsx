@@ -82,11 +82,11 @@ export function Overview({
   return (
     <div className="space-y-7">
       {/* 1. BigPanda-style Airy Centered Light Hero */}
-      <section className="light-hero-wash rounded-3xl border border-[#E5E9F2] px-6 py-10 text-center sm:px-10 sm:py-12">
-        <Eyebrow dotColor="#0038FF">Read-Only Incident Intelligence · Demo Environment</Eyebrow>
-        <h2 className="font-display mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-[#0D121F] sm:text-[42px] sm:leading-[1.08]">
+      <section className="light-hero-wash rounded-3xl border border-[#F2DFD5] px-6 py-10 text-center sm:px-10 sm:py-12">
+        <Eyebrow dotColor="#A84A71">Read-Only Incident Intelligence · Demo Environment</Eyebrow>
+        <h2 className="font-display mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-[#2C1421] sm:text-[42px] sm:leading-[1.08]">
           Infrastructure on{' '}
-          <span className="text-[#0038FF]">clear sight.</span>
+          <span className="text-[#A84A71]">clear sight.</span>
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
           {healthyCount} of {totalServices} services are healthy across production, staging, and demo clusters. Track alerts, inspect evidence-backed logs, and export structured reports.
@@ -95,7 +95,7 @@ export function Overview({
           <button
             type="button"
             onClick={() => onNavigate('live-monitoring')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0038FF] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,56,255,0.75)] hover:bg-[#002ED6] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#A84A71] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(168,74,113,0.75)] hover:bg-[#8C385B] transition-colors cursor-pointer"
           >
             <Activity className="h-3.5 w-3.5" />
             Explore Live Monitoring
@@ -103,7 +103,7 @@ export function Overview({
           <button
             type="button"
             onClick={() => onNavigate('incidents-logs')}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-semibold text-[#0D121F] shadow-2xs hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#E6C7BA] bg-white px-5 py-2.5 text-xs font-semibold text-[#2C1421] shadow-2xs hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
           >
             View Active Incidents ({activeIncidents})
           </button>
@@ -117,7 +117,7 @@ export function Overview({
       <section className="card-dark px-6 py-7 text-white sm:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <Eyebrow dark dotColor="#60A5FA">
+            <Eyebrow dark dotColor="#EE999E">
               Current Platform Snapshot
             </Eyebrow>
             <h3 className="font-display mt-2 text-2xl font-extrabold leading-tight text-white">
@@ -129,7 +129,7 @@ export function Overview({
               <button
                 type="button"
                 onClick={() => onNavigate('live-monitoring')}
-                className="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#0A0F24] hover:bg-[#EBF0FF] transition-colors cursor-pointer"
+                className="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#2C1421] hover:bg-[#FCECF0] transition-colors cursor-pointer"
               >
                 Live telemetry →
               </button>
@@ -158,7 +158,7 @@ export function Overview({
                   idx > 0 ? 'sm:border-l sm:border-white/12 sm:pl-5' : ''
                 }`}
               >
-                <p className="font-display tabular-nums text-4xl font-light tracking-tight text-[#C7D7FE]">
+                <p className="font-display tabular-nums text-4xl font-light tracking-tight text-[#FBC3A2]">
                   {kpi.value}
                 </p>
                 <p className="mt-2 text-xs leading-snug text-[#94A3B8]">{kpi.label}</p>
@@ -173,7 +173,7 @@ export function Overview({
         {/* Vertical Midnight Navy Card */}
         <div className="card-dark lg:col-span-3 flex flex-col justify-between p-6 text-white">
           <div>
-            <Eyebrow dark dotColor="#60A5FA">
+            <Eyebrow dark dotColor="#EE999E">
               Health Posture
             </Eyebrow>
             <p className="font-display tabular-nums mt-4 text-5xl font-light tracking-tight text-white">
@@ -184,7 +184,7 @@ export function Overview({
             </p>
           </div>
           <div className="mt-6 border-t border-white/12 pt-5">
-            <p className="font-display tabular-nums text-3xl font-light text-[#C7D7FE]">
+            <p className="font-display tabular-nums text-3xl font-light text-[#FBC3A2]">
               {activeIncidents}
             </p>
             <p className="mt-1 text-xs leading-snug text-[#94A3B8]">
@@ -196,7 +196,7 @@ export function Overview({
         {/* White 4× Circular Dot Matrix Card ("Platform Health Summary") */}
         <div className="card-surface lg:col-span-9 p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Eyebrow dotColor="#0038FF">Platform Health Summary</Eyebrow>
+            <Eyebrow dotColor="#A84A71">Platform Health Summary</Eyebrow>
             <span className="text-[11px] font-medium text-[#64748B]">
               100 dots = 100% scale · Highlighted dots show current share
             </span>
@@ -209,7 +209,7 @@ export function Overview({
                 pct: healthyPct,
                 display: `${healthyCount}/${totalServices}`,
                 sub: `${healthyPct}% healthy`,
-                color: '#0038FF',
+                color: '#A84A71',
               },
               {
                 title: 'Degraded Services',
@@ -243,7 +243,7 @@ export function Overview({
                   label={`${item.title}: ${item.display}`}
                 />
                 <div>
-                  <p className="font-display tabular-nums text-[36px] font-light leading-none tracking-tight text-[#0D121F]">
+                  <p className="font-display tabular-nums text-[36px] font-light leading-none tracking-tight text-[#2C1421]">
                     {item.display}
                   </p>
                   <p className="mt-1.5 text-xs font-medium text-[#4B5563]">{item.sub}</p>
@@ -258,15 +258,15 @@ export function Overview({
       <section className="space-y-0">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <Eyebrow dotColor="#0038FF">Service Health Summary</Eyebrow>
-            <h3 className="font-display mt-1 text-xl font-bold text-[#0D121F]">
+            <Eyebrow dotColor="#A84A71">Service Health Summary</Eyebrow>
+            <h3 className="font-display mt-1 text-xl font-bold text-[#2C1421]">
               Unified Coverage by Category
             </h3>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('live-monitoring')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0D121F] shadow-2xs hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6C7BA] bg-white px-3.5 py-2 text-xs font-semibold text-[#2C1421] shadow-2xs hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
           >
             Open Live Monitoring
             <ArrowRight className="h-3.5 w-3.5" />
@@ -294,16 +294,16 @@ export function Overview({
                 <button
                   type="button"
                   onClick={() => onNavigate('live-monitoring')}
-                  className="card-surface group relative w-full overflow-hidden p-5 text-center transition-all hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-md cursor-pointer"
+                  className="card-surface group relative w-full overflow-hidden p-5 text-center transition-all hover:-translate-y-0.5 hover:border-[#E6C7BA] hover:shadow-md cursor-pointer"
                 >
                   <div
                     className="absolute inset-x-0 top-0 h-[3px]"
                     style={{ backgroundColor: card.accent }}
                   />
-                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F8FC] text-[#334155] group-hover:bg-[#EBF0FF] group-hover:text-[#0038FF] transition-colors">
+                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFBF4] text-[#334155] group-hover:bg-[#FCECF0] group-hover:text-[#A84A71] transition-colors">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h4 className="font-display mt-3 text-base font-bold text-[#0D121F]">
+                  <h4 className="font-display mt-3 text-base font-bold text-[#2C1421]">
                     {card.type}
                   </h4>
                   <p className="text-[11px] font-medium text-[#64748B]">{card.subtitle}</p>
@@ -330,8 +330,8 @@ export function Overview({
                 </button>
                 {/* Connecting Vertical Stem + Ringed Dot (desktop) */}
                 <div className="hidden lg:flex flex-col items-center">
-                  <span className="h-6 w-px bg-[#CBD5E1]" />
-                  <span className="h-2.5 w-2.5 rounded-full border-2 border-white bg-[#0038FF] ring-2 ring-[#0038FF]/30 -mb-1.5 z-10" />
+                  <span className="h-6 w-px bg-[#E6C7BA]" />
+                  <span className="h-2.5 w-2.5 rounded-full border-2 border-white bg-[#A84A71] ring-2 ring-[#A84A71]/30 -mb-1.5 z-10" />
                 </div>
               </div>
             );
@@ -339,22 +339,22 @@ export function Overview({
         </div>
 
         {/* Vibrant Electric Cobalt Gradient Centerpiece */}
-        <div className="cobalt-centerpiece relative mt-4 lg:mt-0 overflow-hidden rounded-[20px] px-7 py-7 text-white shadow-[0_20px_48px_-20px_rgba(0,56,255,0.55)]">
+        <div className="cobalt-centerpiece relative mt-4 lg:mt-0 overflow-hidden rounded-[20px] px-7 py-7 text-white shadow-[0_20px_48px_-20px_rgba(168,74,113,0.55)]">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-lg">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#BFDBFE]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FEECC2]">
                 FALCON Core · Unified Read-Only Surface
               </p>
               <h4 className="font-display mt-2 text-2xl font-extrabold text-white">
                 {totalServices} Monitored Services, One Unified View
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#DBEAFE]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#F2DFD5]">
                 Drill into real-time CPU, memory, network, disk, and service-specific metrics without switching consoles.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('live-monitoring')}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#0038FF] hover:bg-[#EBF0FF] transition-colors cursor-pointer"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#A84A71] hover:bg-[#FCECF0] transition-colors cursor-pointer"
               >
                 Inspect Live Telemetry
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -399,17 +399,17 @@ export function Overview({
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* Recent Incidents */}
         <div className="card-surface xl:col-span-8 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF2F7] px-6 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FDF1E8] px-6 py-4">
             <div>
               <Eyebrow dotColor="#EF4444">Recent Incidents</Eyebrow>
-              <h3 className="font-display mt-1 text-base font-bold text-[#0D121F]">
+              <h3 className="font-display mt-1 text-base font-bold text-[#2C1421]">
                 Latest Detected Issues
               </h3>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('incidents-logs')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0038FF] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#A84A71] hover:underline cursor-pointer"
             >
               All incidents & logs
               <ArrowRight className="h-3.5 w-3.5" />
@@ -418,7 +418,7 @@ export function Overview({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#EEF2F7] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
+                <tr className="border-b border-[#FDF1E8] bg-[#FDF1E8] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                   <th className="px-4 py-3">Incident</th>
                   <th className="px-2.5 py-3">Severity</th>
                   <th className="px-2.5 py-3">Affected Service</th>
@@ -431,13 +431,13 @@ export function Overview({
                   <tr
                     key={inc.id}
                     onClick={() => onOpenIncident(inc.id)}
-                    className="group cursor-pointer hover:bg-[#F7F8FC] transition-colors"
+                    className="group cursor-pointer hover:bg-[#FFFBF4] transition-colors"
                   >
                     <td className="px-4 py-3.5 min-w-0">
-                      <span className="font-mono-tabular text-[11px] font-bold text-[#0038FF]">
+                      <span className="font-mono-tabular text-[11px] font-bold text-[#A84A71]">
                         {inc.id}
                       </span>
-                      <p className="mt-0.5 font-medium leading-snug text-[#0D121F] group-hover:text-[#0038FF] transition-colors">
+                      <p className="mt-0.5 font-medium leading-snug text-[#2C1421] group-hover:text-[#A84A71] transition-colors">
                         {inc.title}
                       </p>
                     </td>
@@ -465,7 +465,7 @@ export function Overview({
           <div className="flex items-center justify-between gap-2">
             <div>
               <Eyebrow dotColor="#6366F1">Recent Activity</Eyebrow>
-              <h3 className="font-display mt-1 text-base font-bold text-[#0D121F]">
+              <h3 className="font-display mt-1 text-base font-bold text-[#2C1421]">
                 Event Feed
               </h3>
             </div>
@@ -484,7 +484,7 @@ export function Overview({
                 },
                 investigation_completed: {
                   icon: act.title.includes('Insufficient') ? FileSearch : Sparkles,
-                  cls: 'bg-[#EBF0FF] text-[#0038FF] border-[#C7D7FE]',
+                  cls: 'bg-[#FCECF0] text-[#A84A71] border-[#FBC3A2]',
                 },
                 incident_resolved: {
                   icon: CheckCircle2,
@@ -496,7 +496,7 @@ export function Overview({
                 <li key={act.id} className="relative flex gap-3">
                   {idx < RECENT_ACTIVITY.length - 1 && (
                     <span
-                      className="absolute left-[15px] top-8 h-[calc(100%-8px)] w-px bg-[#E2E8F0]"
+                      className="absolute left-[15px] top-8 h-[calc(100%-8px)] w-px bg-[#F2DFD5]"
                       aria-hidden="true"
                     />
                   )}
@@ -510,7 +510,7 @@ export function Overview({
                     onClick={() => onOpenIncident(act.incidentId)}
                     className="min-w-0 flex-1 text-left group cursor-pointer"
                   >
-                    <p className="text-[12.5px] font-semibold leading-snug text-[#0D121F] group-hover:text-[#0038FF] transition-colors">
+                    <p className="text-[12.5px] font-semibold leading-snug text-[#2C1421] group-hover:text-[#A84A71] transition-colors">
                       {act.title}
                     </p>
                     <p className="mt-0.5 text-[11.5px] text-[#64748B] leading-snug">

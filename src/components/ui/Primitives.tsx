@@ -21,7 +21,7 @@ import { cn } from '../../utils/format';
 
 export function Eyebrow({
   children,
-  dotColor = '#0038FF',
+  dotColor = '#A84A71',
   dark = false,
   className,
 }: {
@@ -51,7 +51,7 @@ export function KpiCard({
   label,
   value,
   sublabel,
-  accentColor = '#0038FF',
+  accentColor = '#A84A71',
   icon,
   valueTone = 'default',
   onClick,
@@ -65,11 +65,11 @@ export function KpiCard({
   onClick?: () => void;
 }) {
   const toneClass = {
-    default: 'text-[#0D121F]',
+    default: 'text-[#2C1421]',
     emerald: 'text-[#047857]',
     red: 'text-[#DC2626]',
     amber: 'text-[#B45309]',
-    blue: 'text-[#0038FF]',
+    blue: 'text-[#A84A71]',
   }[valueTone];
 
   const Tag = onClick ? 'button' : 'div';
@@ -79,7 +79,7 @@ export function KpiCard({
       onClick={onClick}
       className={cn(
         'card-surface relative overflow-hidden p-5 text-left transition-all',
-        onClick && 'hover:border-[#CBD5E1] hover:shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0038FF]/30',
+        onClick && 'hover:border-[#E6C7BA] hover:shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#A84A71]/30',
       )}
     >
       <div
@@ -99,7 +99,7 @@ export function KpiCard({
           )}
         </div>
         <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F2DFD5] bg-[#FDF1E8] text-[#475569]"
         >
           {icon}
         </div>
@@ -123,7 +123,7 @@ export function SeverityBadge({ severity }: { severity: Severity }) {
       dot: 'bg-[#F59E0B]',
     },
     Low: {
-      wrap: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
+      wrap: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#FEECC2]',
       dot: 'bg-[#3B82F6]',
     },
   };
@@ -148,8 +148,8 @@ export function IncidentStatusBadge({ status }: { status: IncidentStatus }) {
       dot: 'bg-[#DC2626]',
     },
     Investigating: {
-      wrap: 'bg-[#EBF0FF] text-[#0038FF] border-[#C7D7FE]',
-      dot: 'bg-[#0038FF]',
+      wrap: 'bg-[#FCECF0] text-[#A84A71] border-[#FBC3A2]',
+      dot: 'bg-[#A84A71]',
       pulse: true,
     },
     Resolved: {
@@ -216,7 +216,7 @@ export function ServiceTypeBadge({ type }: { type: ServiceType }) {
     },
     Infrastructure: {
       icon: <Server className="h-3 w-3" />,
-      cls: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]',
+      cls: 'bg-[#F1F5F9] text-[#334155] border-[#E6C7BA]',
     },
   };
   const c = config[type];
@@ -244,7 +244,7 @@ export function OutcomeBadge({ outcome }: { outcome: ReportOutcome }) {
       dot: 'bg-[#F59E0B]',
     },
     'Insufficient Evidence': {
-      wrap: 'bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]',
+      wrap: 'bg-[#F1F5F9] text-[#475569] border-[#E6C7BA]',
       dot: 'bg-[#64748B]',
     },
   };
@@ -266,8 +266,8 @@ export function LogLevelBadge({ level }: { level: LogLevel }) {
   const styles: Record<LogLevel, string> = {
     ERROR: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
     WARN: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
-    INFO: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
-    DEBUG: 'bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]',
+    INFO: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#FEECC2]',
+    DEBUG: 'bg-[#F1F5F9] text-[#475569] border-[#E6C7BA]',
   };
   return (
     <span
@@ -283,9 +283,9 @@ export function LogLevelBadge({ level }: { level: LogLevel }) {
 
 export function EnvTag({ env }: { env: Exclude<EnvironmentFilter, 'all'> }) {
   const styles: Record<Exclude<EnvironmentFilter, 'all'>, string> = {
-    production: 'bg-[#0A0F24]/5 text-[#0A0F24] border-[#CBD5E1]',
-    staging: 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]',
-    demo: 'bg-[#EBF0FF] text-[#0038FF] border-[#C7D7FE]',
+    production: 'bg-[#2C1421]/5 text-[#2C1421] border-[#E6C7BA]',
+    staging: 'bg-[#FDF1E8] text-[#475569] border-[#F2DFD5]',
+    demo: 'bg-[#FCECF0] text-[#A84A71] border-[#FBC3A2]',
   };
   return (
     <span
@@ -304,7 +304,7 @@ export function EnvTag({ env }: { env: Exclude<EnvironmentFilter, 'all'> }) {
  */
 export function CircularDotMatrix({
   activeDots,
-  activeColor = '#0038FF',
+  activeColor = '#A84A71',
   inactiveColor = '#E6EAF2',
   label,
 }: {
@@ -332,7 +332,7 @@ export function CircularDotMatrix({
       {cells.map((active, idx) => (
         <span
           key={idx}
-          className="h-[7px] w-[7px] rounded-full transition-colors"
+          className={cn('h-[7px] w-[7px] rounded-full transition-colors', !active && 'matrix-dot-inactive')}
           style={{ backgroundColor: active ? activeColor : inactiveColor }}
         />
       ))}
@@ -398,17 +398,17 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-6 py-12 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white border border-[#E2E8F0] text-[#64748B]">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#E6C7BA] bg-[#FDF1E8] px-6 py-12 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white border border-[#F2DFD5] text-[#64748B]">
         <Inbox className="h-5 w-5" />
       </div>
-      <h3 className="mt-3 text-sm font-semibold text-[#0D121F]">{title}</h3>
+      <h3 className="mt-3 text-sm font-semibold text-[#2C1421]">{title}</h3>
       <p className="mt-1 max-w-md text-xs text-[#64748B] leading-relaxed">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0D121F] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#E6C7BA] bg-white px-3 py-1.5 text-xs font-semibold text-[#2C1421] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>
@@ -431,13 +431,13 @@ export function ErrorState({
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626]">
         <AlertTriangle className="h-6 w-6" />
       </div>
-      <h3 className="font-display mt-4 text-base font-bold text-[#0D121F]">{title}</h3>
+      <h3 className="font-display mt-4 text-base font-bold text-[#2C1421]">{title}</h3>
       <p className="mt-1.5 max-w-md text-sm text-[#64748B] leading-relaxed">{description}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6] transition-colors cursor-pointer"
+          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#A84A71] px-4 py-2 text-xs font-semibold text-white hover:bg-[#8C385B] transition-colors cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Retry Request

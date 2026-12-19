@@ -129,8 +129,8 @@ export function IncidentsLogs({
           label="Total Incidents"
           value={totalCount}
           sublabel="Captured across all environments"
-          accentColor="#0038FF"
-          icon={<Siren className="h-4 w-4 text-[#0038FF]" />}
+          accentColor="#A84A71"
+          icon={<Siren className="h-4 w-4 text-[#A84A71]" />}
           onClick={() => setStatusFilter('all')}
         />
         <KpiCard
@@ -148,7 +148,7 @@ export function IncidentsLogs({
           sublabel="Active read-only diagnosis"
           accentColor="#6366F1"
           valueTone="blue"
-          icon={<Sparkles className="h-4 w-4 text-[#0038FF]" />}
+          icon={<Sparkles className="h-4 w-4 text-[#A84A71]" />}
           onClick={() => setStatusFilter('Investigating')}
         />
         <KpiCard
@@ -171,7 +171,7 @@ export function IncidentsLogs({
             mobileDetailOpen && 'hidden xl:block',
           )}
         >
-          <div className="border-b border-[#E2E8F0] p-4 space-y-3">
+          <div className="border-b border-[#F2DFD5] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <Eyebrow dotColor="#EF4444">Incident Queue</Eyebrow>
               <span className="font-mono-tabular text-[11px] font-semibold text-[#64748B]">
@@ -186,7 +186,7 @@ export function IncidentsLogs({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search ID, title, or service..."
-                className="w-full rounded-xl border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-xs text-[#0D121F] placeholder:text-[#94A3B8] focus:border-[#0038FF] focus:outline-none focus:ring-2 focus:ring-[#0038FF]/15"
+                className="w-full rounded-xl border border-[#E6C7BA] bg-white py-2 pl-9 pr-3 text-xs text-[#2C1421] placeholder:text-[#94A3B8] focus:border-[#A84A71] focus:outline-none focus:ring-2 focus:ring-[#A84A71]/15"
               />
             </div>
 
@@ -194,7 +194,7 @@ export function IncidentsLogs({
               <select
                 value={severityFilter}
                 onChange={(e) => setSeverityFilter(e.target.value as 'all' | Severity)}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+                className="rounded-lg border border-[#E6C7BA] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
                 aria-label="Filter by severity"
               >
                 {SEVERITIES.map((s) => (
@@ -207,7 +207,7 @@ export function IncidentsLogs({
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as 'all' | IncidentStatus)}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+                className="rounded-lg border border-[#E6C7BA] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
                 aria-label="Filter by status"
               >
                 {STATUSES.map((s) => (
@@ -220,7 +220,7 @@ export function IncidentsLogs({
               <select
                 value={timeRangeFilter}
                 onChange={(e) => setTimeRangeFilter(e.target.value as 'all' | TimeRange)}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+                className="rounded-lg border border-[#E6C7BA] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
                 aria-label="Filter by time range"
               >
                 {RANGES.map((r) => (
@@ -233,7 +233,7 @@ export function IncidentsLogs({
               <button
                 type="button"
                 onClick={() => setSortBy((prev) => (prev === 'newest' ? 'severity' : 'newest'))}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#334155] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E6C7BA] bg-[#FDF1E8] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#334155] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
               >
                 <ArrowUpDown className="h-3 w-3" />
                 {sortBy === 'newest' ? 'Newest' : 'Severity'}
@@ -241,7 +241,7 @@ export function IncidentsLogs({
             </div>
           </div>
 
-          <div className="max-h-[calc(100vh-22rem)] overflow-y-auto divide-y divide-[#EEF2F7]">
+          <div className="max-h-[calc(100vh-22rem)] overflow-y-auto divide-y divide-[#FDF1E8]">
             {filteredIncidents.length === 0 ? (
               <div className="p-5">
                 <EmptyState
@@ -268,25 +268,25 @@ export function IncidentsLogs({
                       setMobileDetailOpen(true);
                     }}
                     className={cn(
-                      'relative w-full p-4 text-left transition-colors cursor-pointer',
+                      'relative w-full p-4 text-left transition-all cursor-pointer',
                       active
-                        ? 'bg-[#EBF0FF]/70'
-                        : 'bg-white hover:bg-[#F8FAFC]',
+                        ? 'incident-item-selected bg-[#FCECF0]/70'
+                        : 'bg-white hover:bg-[#FDF1E8]',
                     )}
                   >
                     {active && (
                       <span
-                        className="absolute inset-y-0 left-0 w-[3px] bg-[#0038FF]"
+                        className="incident-selected-bar absolute inset-y-0 left-0 w-[3px] bg-[#A84A71]"
                         aria-hidden="true"
                       />
                     )}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tabular text-[11.5px] font-bold text-[#0038FF]">
+                      <span className="font-mono-tabular text-[11.5px] font-bold text-[#A84A71]">
                         {inc.id}
                       </span>
                       <SeverityBadge severity={inc.severity} />
                     </div>
-                    <p className="mt-1.5 text-[13px] font-semibold leading-snug text-[#0D121F]">
+                    <p className="mt-1.5 text-[13px] font-semibold leading-snug text-[#2C1421]">
                       {inc.title}
                     </p>
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -348,11 +348,11 @@ function IncidentDetailPanel({
     <>
       {/* Incident Information Header Card */}
       <article className="card-surface overflow-hidden">
-        <div className="border-b border-[#E2E8F0] bg-[#FAFBFD] px-6 py-5">
+        <div className="border-b border-[#F2DFD5] bg-[#FFFBF4] px-6 py-5">
           <button
             type="button"
             onClick={onBackMobile}
-            className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0038FF] xl:hidden cursor-pointer"
+            className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#A84A71] xl:hidden cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Incident List
@@ -361,14 +361,14 @@ function IncidentDetailPanel({
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-tabular rounded-md bg-[#0A0F24] px-2 py-0.5 text-[11px] font-bold text-white">
+                <span className="font-mono-tabular rounded-md bg-[#2C1421] px-2 py-0.5 text-[11px] font-bold text-white">
                   {incident.id}
                 </span>
                 <SeverityBadge severity={incident.severity} />
                 <IncidentStatusBadge status={incident.status} />
                 <EnvTag env={incident.environment} />
               </div>
-              <h2 className="font-display mt-2.5 text-xl font-bold text-[#0D121F]">
+              <h2 className="font-display mt-2.5 text-xl font-bold text-[#2C1421]">
                 {incident.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -380,7 +380,7 @@ function IncidentDetailPanel({
               <button
                 type="button"
                 onClick={() => onOpenReport(incident.linkedReportId!)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0D121F] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E6C7BA] bg-white px-3 py-2 text-xs font-semibold text-[#2C1421] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
               >
                 <FileBarChart2 className="h-3.5 w-3.5" />
                 Open Report
@@ -388,12 +388,12 @@ function IncidentDetailPanel({
             )}
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#E2E8F0] pt-4 text-xs sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#F2DFD5] pt-4 text-xs sm:grid-cols-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                 Affected Service
               </p>
-              <p className="font-mono-tabular mt-1 font-semibold text-[#0D121F]">
+              <p className="font-mono-tabular mt-1 font-semibold text-[#2C1421]">
                 {incident.affectedService}
               </p>
             </div>
@@ -401,7 +401,7 @@ function IncidentDetailPanel({
               <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                 Detection Time (UTC)
               </p>
-              <p className="font-mono-tabular mt-1 font-semibold text-[#0D121F]">
+              <p className="font-mono-tabular mt-1 font-semibold text-[#2C1421]">
                 {formatUtc(incident.detectedAt)}
               </p>
             </div>
@@ -409,7 +409,7 @@ function IncidentDetailPanel({
               <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                 {incident.resolvedAt ? 'Resolved Time (UTC)' : 'Current Mode'}
               </p>
-              <p className="font-mono-tabular mt-1 font-semibold text-[#0D121F]">
+              <p className="font-mono-tabular mt-1 font-semibold text-[#2C1421]">
                 {incident.resolvedAt ? formatUtc(incident.resolvedAt) : 'Read-only monitoring'}
               </p>
             </div>
@@ -420,7 +420,7 @@ function IncidentDetailPanel({
         <div className="p-6">
           <Eyebrow dotColor="#F97316">Impact Summary</Eyebrow>
           <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-4">
+            <div className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
                 Affected Components
               </p>
@@ -428,24 +428,24 @@ function IncidentDetailPanel({
                 {incident.impactedComponents.map((c) => (
                   <span
                     key={c}
-                    className="font-mono-tabular rounded-md border border-[#CBD5E1] bg-white px-2 py-0.5 text-[11px] font-medium text-[#0D121F]"
+                    className="font-mono-tabular rounded-md border border-[#E6C7BA] bg-white px-2 py-0.5 text-[11px] font-medium text-[#2C1421]"
                   >
                     {c}
                   </span>
                 ))}
               </div>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-4">
+            <div className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
                 User / Application Impact
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">{incident.userImpact}</p>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-4">
+            <div className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
                 Performance / Availability
               </p>
-              <p className="mt-1.5 font-mono-tabular text-sm font-bold text-[#0D121F]">
+              <p className="mt-1.5 font-mono-tabular text-sm font-bold text-[#2C1421]">
                 {incident.availabilityPctDuringIncident}
               </p>
               <p className="mt-1 text-[11.5px] leading-snug text-[#475569]">
@@ -460,7 +460,7 @@ function IncidentDetailPanel({
       <article className="card-dark overflow-hidden p-6 text-white">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <Eyebrow dark dotColor="#60A5FA">
+            <Eyebrow dark dotColor="#EE999E">
               AI Investigation Summary · Compact View
             </Eyebrow>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -481,10 +481,10 @@ function IncidentDetailPanel({
                   ? 'Confirmed Finding'
                   : 'Unverified Hypothesis — Not Confirmed'}
               </span>
-              <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E2E8F0]">
+              <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-[#F2DFD5]">
                 Status: {incident.aiSummary.status}
               </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-[#CBD5E1]">
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-[#E6C7BA]">
                 Diagnostic Support: {incident.aiSummary.confidenceLabel}
               </span>
             </div>
@@ -493,7 +493,7 @@ function IncidentDetailPanel({
           <button
             type="button"
             onClick={onNavigateAi}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0038FF] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#002ED6] transition-colors cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#A84A71] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#8C385B] transition-colors cursor-pointer"
           >
             <Network className="h-3.5 w-3.5" />
             Open AI Investigation & Service Map
@@ -522,14 +522,14 @@ function IncidentDetailPanel({
                 className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-tabular font-semibold text-[#93C5FD]">
+                  <span className="font-mono-tabular font-semibold text-[#FBC3A2]">
                     {ev.evidenceId}
                   </span>
                   <span className="font-mono-tabular text-[10px] text-[#94A3B8]">
                     {ev.source}
                   </span>
                 </div>
-                <p className="mt-1 text-[#CBD5E1] leading-snug">{ev.summary}</p>
+                <p className="mt-1 text-[#E6C7BA] leading-snug">{ev.summary}</p>
               </div>
             ))}
           </div>
@@ -549,7 +549,7 @@ function IncidentDetailPanel({
         <div className="flex items-center justify-between gap-3">
           <div>
             <Eyebrow dotColor="#6366F1">Incident History / Timeline</Eyebrow>
-            <h3 className="font-display mt-1 text-base font-bold text-[#0D121F]">
+            <h3 className="font-display mt-1 text-base font-bold text-[#2C1421]">
               Chronological Event Sequence (UTC)
             </h3>
           </div>
@@ -565,7 +565,7 @@ function IncidentDetailPanel({
             const dotClass = isResolved
               ? 'bg-[#10B981] ring-[#ECFDF5]'
               : isDiagnosis
-              ? 'bg-[#0038FF] ring-[#EBF0FF]'
+              ? 'bg-[#A84A71] ring-[#FCECF0]'
               : evt.stage === 'Anomaly Detected' || evt.stage === 'Alert Generated'
               ? 'bg-[#F59E0B] ring-[#FFFBEB]'
               : 'bg-[#6366F1] ring-[#EEF2FF]';
@@ -574,7 +574,7 @@ function IncidentDetailPanel({
               <li key={evt.id} className="relative flex gap-4">
                 {idx < incident.timeline.length - 1 && (
                   <span
-                    className="absolute left-[7px] top-4 h-[calc(100%+4px)] w-px bg-[#E2E8F0]"
+                    className="absolute left-[7px] top-4 h-[calc(100%+4px)] w-px bg-[#F2DFD5]"
                     aria-hidden="true"
                   />
                 )}
@@ -584,9 +584,9 @@ function IncidentDetailPanel({
                     dotClass,
                   )}
                 />
-                <div className="min-w-0 flex-1 rounded-xl border border-[#EEF2F7] bg-[#FAFBFD] px-4 py-3">
+                <div className="min-w-0 flex-1 rounded-xl border border-[#FDF1E8] bg-[#FFFBF4] px-4 py-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#0D121F]">{evt.stage}</span>
+                    <span className="text-xs font-bold text-[#2C1421]">{evt.stage}</span>
                     <span className="font-mono-tabular text-[11px] text-[#64748B]">
                       {formatUtc(evt.timestamp)}
                     </span>
@@ -597,7 +597,7 @@ function IncidentDetailPanel({
                     {evt.evidenceIds?.map((eid) => (
                       <span
                         key={eid}
-                        className="font-mono-tabular rounded border border-[#C7D7FE] bg-[#EBF0FF] px-1.5 py-0.5 font-semibold text-[#0038FF]"
+                        className="font-mono-tabular rounded border border-[#FBC3A2] bg-[#FCECF0] px-1.5 py-0.5 font-semibold text-[#A84A71]"
                       >
                         {eid}
                       </span>
@@ -664,11 +664,11 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
 
   return (
     <article className="card-surface overflow-hidden">
-      <div className="border-b border-[#E2E8F0] px-6 py-4 space-y-3.5">
+      <div className="border-b border-[#F2DFD5] px-6 py-4 space-y-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <Eyebrow dotColor="#0038FF">Logs & Evidence Explorer</Eyebrow>
-            <h3 className="font-display mt-1 text-base font-bold text-[#0D121F]">
+            <Eyebrow dotColor="#A84A71">Logs & Evidence Explorer</Eyebrow>
+            <h3 className="font-display mt-1 text-base font-bold text-[#2C1421]">
               {broadened
                 ? 'Broadened Search (All Services & Time Windows)'
                 : `Scoped to ${incident.id} (${incident.affectedService})`}
@@ -687,8 +687,8 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
             className={cn(
               'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
               broadened
-                ? 'border-[#0038FF] bg-[#EBF0FF] text-[#0038FF]'
-                : 'border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0038FF] hover:text-[#0038FF]',
+                ? 'border-[#A84A71] bg-[#FCECF0] text-[#A84A71]'
+                : 'border-[#E6C7BA] bg-white text-[#334155] hover:border-[#A84A71] hover:text-[#A84A71]',
             )}
           >
             <Expand className="h-3.5 w-3.5" />
@@ -705,14 +705,14 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               placeholder="Search message, keyword, or evidence ID..."
-              className="w-full rounded-xl border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-xs text-[#0D121F] placeholder:text-[#94A3B8] focus:border-[#0038FF] focus:outline-none focus:ring-2 focus:ring-[#0038FF]/15"
+              className="w-full rounded-xl border border-[#E6C7BA] bg-white py-2 pl-9 pr-3 text-xs text-[#2C1421] placeholder:text-[#94A3B8] focus:border-[#A84A71] focus:outline-none focus:ring-2 focus:ring-[#A84A71]/15"
             />
           </div>
 
           <select
             value={levelFilter}
             onChange={(e) => setLevelFilter(e.target.value as 'all' | LogLevel)}
-            className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+            className="rounded-xl border border-[#E6C7BA] bg-white px-3 py-2 text-xs font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
             aria-label="Filter by log level"
           >
             {LOG_LEVELS.map((l) => (
@@ -725,7 +725,7 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
           <select
             value={serviceFilter}
             onChange={(e) => setServiceFilter(e.target.value)}
-            className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+            className="rounded-xl border border-[#E6C7BA] bg-white px-3 py-2 text-xs font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
             aria-label="Filter by source service"
           >
             <option value="all">All Services ({serviceOptions.length})</option>
@@ -739,7 +739,7 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
           <select
             value={rangeFilter}
             onChange={(e) => setRangeFilter(e.target.value as 'all' | TimeRange)}
-            className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0D121F] focus:border-[#0038FF] focus:outline-none cursor-pointer"
+            className="rounded-xl border border-[#E6C7BA] bg-white px-3 py-2 text-xs font-semibold text-[#2C1421] focus:border-[#A84A71] focus:outline-none cursor-pointer"
             aria-label="Filter logs by time range"
           >
             {RANGES.map((r) => (
@@ -775,8 +775,8 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
           />
         </div>
       ) : (
-        <div className="divide-y divide-[#EEF2F7]">
-          <div className="hidden grid-cols-[175px_165px_72px_1fr_24px] gap-3 bg-[#F8FAFC] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B] md:grid">
+        <div className="divide-y divide-[#FDF1E8]">
+          <div className="hidden grid-cols-[175px_165px_72px_1fr_24px] gap-3 bg-[#FDF1E8] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B] md:grid">
             <span>Timestamp (UTC)</span>
             <span>Source Service</span>
             <span>Level</span>
@@ -786,17 +786,17 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
           {filteredLogs.map((log) => {
             const expanded = expandedId === log.id;
             return (
-              <div key={log.id} className={cn(expanded && 'bg-[#F8FAFC]')}>
+              <div key={log.id} className={cn(expanded && 'bg-[#FDF1E8]')}>
                 <button
                   type="button"
                   onClick={() => setExpandedId(expanded ? null : log.id)}
-                  className="grid w-full grid-cols-1 gap-2 px-5 py-3 text-left hover:bg-[#F5F7FD] transition-colors cursor-pointer md:grid-cols-[175px_165px_72px_1fr_24px] md:items-start md:gap-3"
+                  className="grid w-full grid-cols-1 gap-2 px-5 py-3 text-left hover:bg-[#FDF1E8] transition-colors cursor-pointer md:grid-cols-[175px_165px_72px_1fr_24px] md:items-start md:gap-3"
                 >
                   <span className="font-mono-tabular inline-flex items-center gap-1.5 text-[11px] text-[#64748B]">
                     <Clock className="h-3 w-3 shrink-0 md:hidden" />
                     {formatUtc(log.timestamp)}
                   </span>
-                  <span className="font-mono-tabular text-[11.5px] font-semibold text-[#0D121F] truncate">
+                  <span className="font-mono-tabular text-[11.5px] font-semibold text-[#2C1421] truncate">
                     {log.service}
                   </span>
                   <span>
@@ -808,12 +808,12 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
                       {log.evidenceId && (
-                        <span className="font-mono-tabular rounded border border-[#C7D7FE] bg-[#EBF0FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#0038FF]">
+                        <span className="font-mono-tabular rounded border border-[#FBC3A2] bg-[#FCECF0] px-1.5 py-0.5 text-[10px] font-semibold text-[#A84A71]">
                           {log.evidenceId}
                         </span>
                       )}
                       {log.redactionsApplied && log.redactionsApplied.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-white px-1.5 py-0.5 text-[10px] font-medium text-[#475569]">
+                        <span className="inline-flex items-center gap-1 rounded border border-[#F2DFD5] bg-white px-1.5 py-0.5 text-[10px] font-medium text-[#475569]">
                           <Lock className="h-2.5 w-2.5 text-[#059669]" />
                           Redacted: {log.redactionsApplied.join(', ')}
                         </span>
@@ -827,7 +827,7 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
                   </div>
                   <span className="hidden text-[#94A3B8] md:flex md:justify-end md:pt-0.5">
                     {expanded ? (
-                      <ChevronDown className="h-4 w-4 text-[#0038FF]" />
+                      <ChevronDown className="h-4 w-4 text-[#A84A71]" />
                     ) : (
                       <ChevronRight className="h-4 w-4" />
                     )}
@@ -836,7 +836,7 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
 
                 {expanded && (
                   <div className="px-5 pb-4 pt-1">
-                    <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0A0F24] p-4 text-[#E2E8F0]">
+                    <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#2C1421] p-4 text-[#F2DFD5]">
                       <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.1em] text-[#94A3B8]">
                         <span>Raw Log Payload · source: {log.source}</span>
                         <span className="text-[#6EE7B7]">Redacted Read-Only Snapshot</span>

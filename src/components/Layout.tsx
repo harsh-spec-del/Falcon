@@ -6,9 +6,11 @@ import {
   FlaskConical,
   LayoutDashboard,
   Menu,
+  Moon,
   Network,
   ShieldCheck,
   Siren,
+  Sun,
   X,
 } from 'lucide-react';
 import type { NavModule, UiPreviewState } from '../types/falcon';
@@ -36,7 +38,7 @@ export const NAV_ITEMS: Array<{
 export function FalconLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0F24] text-white shadow-xs">
+      <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2C1421] text-white shadow-xs">
         <svg
           viewBox="0 0 24 24"
           className="h-4.5 w-4.5 text-white"
@@ -47,14 +49,14 @@ export function FalconLogo({ compact = false }: { compact?: boolean }) {
           strokeLinejoin="round"
         >
           <path d="M3 14.5L12 5l9 4.5-6.5 2L11 19l-2-4.5H3z" />
-          <circle cx="15.2" cy="8.8" r="1" fill="#38BDF8" stroke="none" />
+          <circle cx="15.2" cy="8.8" r="1" fill="#EE999E" stroke="none" />
         </svg>
       </div>
       {!compact && (
         <div className="min-w-0 leading-tight">
-          <div className="font-display flex items-center gap-1 text-[16px] font-extrabold tracking-tight text-[#0D121F]">
+          <div className="font-display flex items-center gap-1 text-[16px] font-extrabold tracking-tight text-[#2C1421]">
             <span>FALCON</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0038FF]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#A84A71]" />
           </div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
             Incident Intelligence
@@ -71,6 +73,8 @@ export function Layout({
   uiState,
   onUiStateChange,
   openIncidentsCount,
+  theme,
+  onToggleTheme,
   children,
 }: {
   activeModule: NavModule;
@@ -78,6 +82,8 @@ export function Layout({
   uiState: UiPreviewState;
   onUiStateChange: (state: UiPreviewState) => void;
   openIncidentsCount: number;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   children: React.ReactNode;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,9 +96,9 @@ export function Layout({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col border-r border-[#E5E9F2] bg-white text-[#0D121F]">
+    <div className="flex h-full flex-col border-r border-[#F2DFD5] bg-white text-[#2C1421]">
       {/* Brand */}
-      <div className="flex h-16 items-center justify-between border-b border-[#EEF2F7] px-5">
+      <div className="flex h-16 items-center justify-between border-b border-[#FDF1E8] px-5">
         <button
           type="button"
           onClick={() => handleSelect('overview')}
@@ -102,7 +108,7 @@ export function Layout({
         </button>
         <button
           type="button"
-          className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0D121F] lg:hidden cursor-pointer"
+          className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#2C1421] lg:hidden cursor-pointer"
           onClick={() => setMobileMenuOpen(false)}
           aria-label="Close navigation menu"
         >
@@ -124,21 +130,21 @@ export function Layout({
               className={cn(
                 'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-all cursor-pointer',
                 isActive
-                  ? 'bg-[#EBF0FF] text-[#0038FF] font-semibold'
-                  : 'text-[#334155] hover:bg-[#F5F7FD] hover:text-[#0D121F]',
+                  ? 'bg-[#FCECF0] text-[#A84A71] font-semibold'
+                  : 'text-[#334155] hover:bg-[#FDF1E8] hover:text-[#2C1421]',
               )}
               aria-current={isActive ? 'page' : undefined}
             >
               {isActive && (
                 <span
-                  className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#0038FF]"
+                  className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#A84A71]"
                   aria-hidden="true"
                 />
               )}
               <Icon
                 className={cn(
                   'h-4 w-4 shrink-0 transition-colors',
-                  isActive ? 'text-[#0038FF]' : 'text-[#64748B] group-hover:text-[#0038FF]',
+                  isActive ? 'text-[#A84A71]' : 'text-[#64748B] group-hover:text-[#A84A71]',
                 )}
               />
               <span className="flex-1 leading-snug">{item.label}</span>
@@ -147,7 +153,7 @@ export function Layout({
                   className={cn(
                     'font-mono-tabular inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold',
                     isActive
-                      ? 'bg-[#0038FF] text-white'
+                      ? 'bg-[#A84A71] text-white'
                       : 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]',
                   )}
                 >
@@ -159,8 +165,8 @@ export function Layout({
                   className={cn(
                     'rounded-md border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider',
                     isActive
-                      ? 'border-[#C7D7FE] bg-white text-[#0038FF]'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]',
+                      ? 'border-[#FBC3A2] bg-white text-[#A84A71]'
+                      : 'border-[#F2DFD5] bg-[#FDF1E8] text-[#64748B]',
                   )}
                 >
                   Soon
@@ -172,8 +178,8 @@ export function Layout({
       </nav>
 
       {/* Bottom Read-Only / Demo Context Card */}
-      <div className="border-t border-[#EEF2F7] p-4">
-        <div className="rounded-2xl border border-[#E5E9F2] bg-[#F7F8FC] p-3.5">
+      <div className="border-t border-[#FDF1E8] p-4">
+        <div className="rounded-2xl border border-[#F2DFD5] bg-[#FFFBF4] p-3.5">
           <div className="flex items-center gap-2 text-[11px] font-semibold text-[#047857]">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             <span>Read-Only Advisory Mode</span>
@@ -191,7 +197,7 @@ export function Layout({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F7F8FC] text-[#0D121F]">
+    <div className="flex min-h-screen bg-[#FFFBF4] text-[#2C1421]">
       {/* Desktop White Architectural Sidebar */}
       <aside className="no-print hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-[258px]">
         {sidebarContent}
@@ -201,7 +207,7 @@ export function Layout({
       {mobileMenuOpen && (
         <div className="no-print fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0A0F24]/45 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#2C1421]/45 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
           <aside className="fixed inset-y-0 left-0 w-[272px] shadow-2xl">
@@ -213,18 +219,18 @@ export function Layout({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-[258px]">
         {/* Frosted Pure White Top Bar */}
-        <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#E5E9F2] bg-white/88 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#F2DFD5] bg-white/88 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:text-[#0D121F] lg:hidden cursor-pointer"
+              className="rounded-lg border border-[#F2DFD5] bg-white p-2 text-[#475569] hover:text-[#2C1421] lg:hidden cursor-pointer"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display truncate text-[17px] font-bold text-[#0D121F]">
+              <h1 className="font-display truncate text-[17px] font-bold text-[#2C1421]">
                 {activeItem.label}
               </h1>
               <p className="hidden text-[11px] text-[#64748B] sm:block font-mono-tabular">
@@ -236,7 +242,7 @@ export function Layout({
           <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Preview UI State Switcher */}
             <div
-              className="hidden items-center gap-0.5 rounded-full border border-[#E2E8F0] bg-[#F7F8FC] p-0.5 md:flex"
+              className="hidden items-center gap-0.5 rounded-full border border-[#F2DFD5] bg-[#FFFBF4] p-0.5 md:flex"
               title="Preview dashboard states (Normal, Loading, Error)"
             >
               {(['normal', 'loading', 'error'] as UiPreviewState[]).map((st) => (
@@ -247,8 +253,8 @@ export function Layout({
                   className={cn(
                     'rounded-full px-2.5 py-1 text-[10px] font-semibold capitalize transition-colors cursor-pointer',
                     uiState === st
-                      ? 'bg-[#0A0F24] text-white'
-                      : 'text-[#64748B] hover:text-[#0D121F]',
+                      ? 'bg-[#2C1421] text-white'
+                      : 'text-[#64748B] hover:text-[#2C1421]',
                   )}
                 >
                   {st}
@@ -256,12 +262,33 @@ export function Layout({
               ))}
             </div>
 
-            <span className="hidden items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#334155] shadow-2xs sm:inline-flex">
+            {/* Light / Dark Mode Switcher */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="theme-toggle inline-flex items-center gap-1.5 rounded-lg border border-[#F2DFD5] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#2A121F] shadow-2xs hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            >
+              {theme === 'light' ? (
+                <>
+                  <Moon className="h-3.5 w-3.5 text-[#A84A71]" />
+                  <span className="hidden sm:inline">Dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="h-3.5 w-3.5 text-[#FEECC2]" />
+                  <span className="hidden sm:inline">Light</span>
+                </>
+              )}
+            </button>
+
+            <span className="hidden items-center gap-1.5 rounded-lg border border-[#F2DFD5] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#334155] shadow-2xs sm:inline-flex">
               <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
               Read-only
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_4px_12px_-4px_rgba(0,56,255,0.6)]">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#A84A71] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_4px_12px_-4px_rgba(168,74,113,0.6)]">
               <FlaskConical className="h-3 w-3" />
               Demo Data
             </span>
@@ -269,7 +296,7 @@ export function Layout({
         </header>
 
         {/* BigPanda-style Electric Cobalt Status Ribbon */}
-        <div className="no-print flex items-center justify-center gap-2 bg-[#0038FF] px-4 py-1.5 text-center text-[11.5px] font-medium text-white">
+        <div className="no-print flex items-center justify-center gap-2 bg-[#A84A71] px-4 py-1.5 text-center text-[11.5px] font-medium text-white">
           <span className="truncate">
             <strong>{openIncidentsCount} active incidents</strong> under read-only observation using simulated demo telemetry.
           </span>
@@ -292,10 +319,10 @@ export function Layout({
         <FalconSceneryFooter />
 
         {/* Crisp Minimal Light Footer */}
-        <footer className="no-print border-t border-[#E5E9F2] bg-white px-4 py-3.5 text-[11px] text-[#64748B] sm:px-6 lg:px-8">
+        <footer className="no-print border-t border-[#F2DFD5] bg-white px-4 py-3.5 text-[11px] text-[#64748B] sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
             <span>
-              <strong className="text-[#0D121F]">FALCON</strong> · Read-Only Incident Intelligence Platform · Simulated/demo data only (not live FedEx data).
+              <strong className="text-[#2C1421]">FALCON</strong> · Read-Only Incident Intelligence Platform · Simulated/demo data only (not live FedEx data).
             </span>
             <span className="font-mono-tabular">All timestamps in UTC</span>
           </div>

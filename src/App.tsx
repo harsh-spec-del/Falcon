@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Layout } from './components/Layout';
 import { AIPlaceholder } from './components/modules/AIPlaceholder';
 import { IncidentsLogs } from './components/modules/IncidentsLogs';
@@ -9,11 +9,31 @@ import { ErrorState, PageSkeleton } from './components/ui/Primitives';
 import { INCIDENTS } from './data/mockData';
 import type { NavModule, UiPreviewState } from './types/falcon';
 
+export type ThemeMode = 'light' | 'dark';
+
 export function App() {
   const [activeModule, setActiveModule] = useState<NavModule>('overview');
   const [uiState, setUiState] = useState<UiPreviewState>('normal');
   const [pendingIncidentId, setPendingIncidentId] = useState<string | null>(null);
   const [pendingReportId, setPendingReportId] = useState<string | null>(null);
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return window.localStorage.getItem('falcon-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('falcon-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
 
   const openIncidentsCount = INCIDENTS.filter((i) => i.status !== 'Resolved').length;
 
@@ -85,6 +105,8 @@ export function App() {
       uiState={uiState}
       onUiStateChange={setUiState}
       openIncidentsCount={openIncidentsCount}
+      theme={theme}
+      onToggleTheme={toggleTheme}
     >
       {renderModule()}
     </Layout>
