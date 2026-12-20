@@ -1,0 +1,18 @@
+# Render Blueprint for FALCON UI (Static Site)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: falcon-incident-intelligence-ui
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: VITE_DEMO_MODE
+        value: "true"
+      - key: VITE_API_BASE_URL
+        value: "http://localhost:8000"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
