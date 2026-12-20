@@ -2,7 +2,9 @@ from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
-
+from app.config import settings
+from app.database import Base
+from app.models import falcon  # noqa: F401
 from alembic import context
 
 # this is the Alembic Config object, which provides
@@ -20,6 +22,7 @@ if config.config_file_name is not None:
 # target_metadata = mymodel.Base.metadata
 from app.database import Base
 from app.config import settings
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 target_metadata = Base.metadata
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
