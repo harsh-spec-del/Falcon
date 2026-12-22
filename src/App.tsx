@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Layout } from './components/Layout';
-import { AIPlaceholder } from './components/modules/AIPlaceholder';
+import { BlastRadiusAnalysis } from './components/modules/BlastRadiusAnalysis';
 import { IncidentsLogs } from './components/modules/IncidentsLogs';
 import { LiveMonitoring } from './components/modules/LiveMonitoring';
 import { Overview } from './components/modules/Overview';
 import { Reports } from './components/modules/Reports';
 import { ErrorState, PageSkeleton } from './components/ui/Primitives';
 import { INCIDENTS } from './data/mockData';
-import type { NavModule, UiPreviewState } from './types/falcon';
+import type { AiSubView, NavModule, UiPreviewState } from './types/falcon';
 
 export type ThemeMode = 'light' | 'dark';
 
 export function App() {
   const [activeModule, setActiveModule] = useState<NavModule>('overview');
+  const [activeAiSubView, setActiveAiSubView] = useState<AiSubView>('impact-intelligence');
   const [uiState, setUiState] = useState<UiPreviewState>('normal');
   const [pendingIncidentId, setPendingIncidentId] = useState<string | null>(null);
   const [pendingReportId, setPendingReportId] = useState<string | null>(null);
@@ -53,6 +54,15 @@ export function App() {
 
   const handleNavigate = (mod: NavModule) => {
     setActiveModule(mod);
+    if (mod === 'ai-investigation') {
+      setActiveAiSubView('impact-intelligence');
+    }
+    window.scrollTo(0, 0);
+  };
+
+  const handleNavigateAiSubView = (sub: AiSubView) => {
+    setActiveModule('ai-investigation');
+    setActiveAiSubView(sub);
     window.scrollTo(0, 0);
   };
 
@@ -86,7 +96,13 @@ export function App() {
           />
         );
       case 'ai-investigation':
-        return <AIPlaceholder onNavigate={handleNavigate} />;
+        return (
+          <BlastRadiusAnalysis
+            activeSubView={activeAiSubView}
+            onSubViewChange={setActiveAiSubView}
+            onNavigate={handleNavigate}
+          />
+        );
       case 'reports':
         return (
           <Reports
@@ -101,7 +117,9 @@ export function App() {
   return (
     <Layout
       activeModule={activeModule}
+      activeAiSubView={activeAiSubView}
       onNavigate={handleNavigate}
+      onNavigateAiSubView={handleNavigateAiSubView}
       uiState={uiState}
       onUiStateChange={setUiState}
       openIncidentsCount={openIncidentsCount}

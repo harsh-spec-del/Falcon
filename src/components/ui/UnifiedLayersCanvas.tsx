@@ -230,6 +230,13 @@ export function UnifiedLayersCanvas({
 
   const rotRef = useRef({ y: 0.35, x: 0.22, dragging: false, lastX: 0, lastY: 0, velY: 0.14 });
   const hitsRef = useRef<Array<{ layerId: string; x: number; y: number }>>([]);
+  const hitGeometryRef = useRef<{
+    width: number;
+    height: number;
+    pills: Array<{ layerId: string; x: number; y: number; w: number; h: number }>;
+    diamonds: Array<{ layerId: string; cx: number; cy: number; rx: number; ry: number }>;
+  }>({ width: 640, height: 412, pills: [], diamonds: [] });
+  const lastHoverIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     const prev = modeRef.current;
@@ -386,6 +393,8 @@ export function UnifiedLayersCanvas({
       const curLayers = layersRef.current;
       const activeId = activeIdRef.current;
       const blend = blendRef.current;
+      const framePills: Array<{ layerId: string; x: number; y: number; w: number; h: number }> = [];
+      const frameDiamonds: Array<{ layerId: string; cx: number; cy: number; rx: number; ry: number }> = [];
 
       // Smooth blend weights for seamless cross-fades between geometries
       const targetWorld = curMode === 'world' ? 1 : 0;
@@ -537,6 +546,8 @@ export function UnifiedLayersCanvas({
           ctx.fillStyle = layer.neonColor;
           ctx.globalAlpha = blend.stack * (isActive ? 0.25 : 0.12);
           ctx.fill();
+
+          frameDiamonds.push({ layerId: layer.id, cx: stackCx, cy, rx, ry });
 
           ctx.globalAlpha = blend.stack * (isActive ? 1 : 0.88);
           ctx.lineWidth = isActive ? 2.4 : 1.55;
@@ -857,6 +868,10 @@ export function UnifiedLayersCanvas({
               : stackTopY + slot * stackStep;
           const badge = layer.countLabel.split(' ')[0];
           drawPill(ctx, 14, py, layer.label, layer.neonColor, isActive, nonWorld, badge);
+          ctx.font = `${isActive ? '700' : '600'} 10.2px Inter, -apple-system, sans-serif`;
+          const badgeW = ctx.measureText(badge).width + 10;
+          const pillW = ctx.measureText(layer.label).width + badgeW + 31;
+          framePills.push({ layerId: layer.id, x: 14, y: py - 12, w: pillW, h: 24 });
         }
       }
 
@@ -925,8 +940,16 @@ export function UnifiedLayersCanvas({
           }
           const pillY = Math.max(22, Math.min(height - 28, n.cy));
           drawPill(ctx, pillX, pillY, layer.nodeLabel, layer.neonColor, isActive, pillAlpha);
+          framePills.push({ layerId: layer.id, x: pillX, y: pillY - 12, w: estW, h: 24 });
         }
       }
+
+      hitGeometryRef.current = {
+        width,
+        height,
+        pills: framePills,
+        diamonds: frameDiamonds,
+      };
 
       // Subtle footer hint in World mode
       if (blend.world > 0.15) {
@@ -949,6 +972,69 @@ export function UnifiedLayersCanvas({
     };
   }, []);
 
+  const hitTestLayer = (mx: number, my: number): string | null => {
+    const geom = hitGeometryRef.current;
+
+    // 1. Check floating & left-column pills (topmost first)
+    for (let i = geom.pills.length - 1; i >= 0; i--) {
+      const p = geom.pills[i];
+      if (mx >= p.x && mx <= p.x + p.w && my >= p.y && my <= p.y + p.h) {
+        return p.layerId;
+      }
+    }
+
+    // 2. Check anchor nodes across all modes
+    let bestNode: { layerId: string; dist: number } | null = null;
+    for (const h of hitsRef.current) {
+      const dist = Math.hypot(h.x - mx, h.y - my);
+      if (dist < 28 && (!bestNode || dist < bestNode.dist)) {
+        bestNode = { layerId: h.layerId, dist };
+      }
+    }
+    if (bestNode && bestNode.layerId) return bestNode.layerId;
+
+    const curMode = modeRef.current;
+
+    // 3. Check full isometric diamond planes in Strata / Health
+    if (curMode === 'stack' || curMode === 'health') {
+      let bestDiamond: { layerId: string; score: number } | null = null;
+      for (const d of geom.diamonds) {
+        const norm = Math.abs(mx - d.cx) / Math.max(1, d.rx) + Math.abs(my - d.cy) / Math.max(1, d.ry);
+        if (norm <= 1.06) {
+          // Prefer the diamond whose vertical center is closest to the cursor
+          const score = Math.abs(my - d.cy) / Math.max(1, d.ry);
+          if (!bestDiamond || score < bestDiamond.score) {
+            bestDiamond = { layerId: d.layerId, score };
+          }
+        }
+      }
+      if (bestDiamond && bestDiamond.layerId) return bestDiamond.layerId;
+    }
+
+    // 4. Check curved timeline ribbons in Signals
+    if (curMode === 'signals') {
+      const padL = Math.max(152, geom.width * 0.24);
+      const padR = 26;
+      const usableW = Math.max(220, geom.width - padL - padR);
+      if (mx >= padL - 12 && mx <= geom.width - padR + 12) {
+        const t = clamp01((mx - padL) / usableW);
+        let bestStream: { layerId: string; dist: number } | null = null;
+        for (let slot = 0; slot < 6; slot++) {
+          const layer = layersRef.current[slot];
+          if (!layer) continue;
+          const pt = streamY(slot, t, geom.width, geom.height);
+          const dist = Math.abs(my - pt.y);
+          if (dist <= 24 && (!bestStream || dist < bestStream.dist)) {
+            bestStream = { layerId: layer.id, dist };
+          }
+        }
+        if (bestStream && bestStream.layerId) return bestStream.layerId;
+      }
+    }
+
+    return null;
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (modeRef.current !== 'world') return;
     const rot = rotRef.current;
@@ -960,14 +1046,38 @@ export function UnifiedLayersCanvas({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rot = rotRef.current;
-    if (!rot.dragging) return;
-    const dx = e.clientX - rot.lastX;
-    const dy = e.clientY - rot.lastY;
-    rot.lastX = e.clientX;
-    rot.lastY = e.clientY;
-    rot.y += dx * 0.008;
-    rot.x = Math.max(-0.65, Math.min(0.65, rot.x + dy * 0.005));
-    rot.velY = dx * 0.04;
+    if (rot.dragging) {
+      const dx = e.clientX - rot.lastX;
+      const dy = e.clientY - rot.lastY;
+      rot.lastX = e.clientX;
+      rot.lastY = e.clientY;
+      rot.y += dx * 0.008;
+      rot.x = Math.max(-0.65, Math.min(0.65, rot.x + dy * 0.005));
+      rot.velY = dx * 0.04;
+      return;
+    }
+
+    // Highlight layer immediately on hover (diamonds, pills, ribbons, and nodes)
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const hitId = hitTestLayer(mx, my);
+
+    if (hitId) {
+      e.currentTarget.style.cursor = 'pointer';
+      if (hitId !== activeIdRef.current && hitId !== lastHoverIdRef.current) {
+        lastHoverIdRef.current = hitId;
+        activeIdRef.current = hitId;
+        onSelectLayer(hitId);
+      }
+    } else {
+      lastHoverIdRef.current = null;
+      e.currentTarget.style.cursor = modeRef.current === 'world' ? 'grab' : 'default';
+    }
+  };
+
+  const handlePointerLeave = () => {
+    lastHoverIdRef.current = null;
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -982,14 +1092,11 @@ export function UnifiedLayersCanvas({
     const rect = e.currentTarget.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
-    let best: { layerId: string; dist: number } | null = null;
-    for (const h of hitsRef.current) {
-      const dist = Math.hypot(h.x - mx, h.y - my);
-      if (dist < 26 && (!best || dist < best.dist)) {
-        best = { layerId: h.layerId, dist };
-      }
+    const hitId = hitTestLayer(mx, my);
+    if (hitId) {
+      activeIdRef.current = hitId;
+      onSelectLayer(hitId);
     }
-    if (best && best.layerId) onSelectLayer(best.layerId);
   };
 
   return (
@@ -998,11 +1105,12 @@ export function UnifiedLayersCanvas({
         ref={canvasRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onClick={handleClick}
         className={`block h-[412px] w-full touch-none ${
-          mode === 'world' ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+          mode === 'world' ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
         }`}
         aria-label="Morphing interactive telemetry visualization switching smoothly between World globe, Strata stack, Health layers, and Signals streams"
       />

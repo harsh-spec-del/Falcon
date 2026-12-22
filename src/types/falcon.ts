@@ -232,3 +232,77 @@ export interface ActivityEvent {
   incidentId: string;
   severity?: Severity;
 }
+
+/* ==========================================================================
+   Blast Radius Analysis Types (AI Investigation & Service Map → Impact & Predictive Intelligence)
+   ========================================================================== */
+
+export type AiSubView = 'impact-intelligence' | 'investigation-workspace';
+
+export type BlastNodeStatus =
+  | 'Unavailable'
+  | 'Degraded'
+  | 'Healthy'
+  | 'Infrastructure'
+  | 'Uncertain';
+
+export type ImpactClassification =
+  | 'Root Origin'
+  | 'Directly Affected'
+  | 'Indirectly Affected'
+  | 'Potential Impact'
+  | 'Healthy Dependency';
+
+export type BlastEdgeKind =
+  | 'confirmed_dependency'
+  | 'observed_impact'
+  | 'suspected_propagation';
+
+export type ImpactCertainty = 'Confirmed' | 'Suspected' | 'No Observed Impact';
+
+export interface BlastEvidenceItem {
+  evidenceId: string;
+  source: string;
+  timestamp: string; // ISO-8601 UTC
+  observation: string;
+  certainty: 'Confirmed' | 'Suspected';
+}
+
+export interface BlastRadiusNode {
+  id: string;
+  name: string;
+  type: ServiceType;
+  status: BlastNodeStatus;
+  impact: ImpactClassification;
+  certainty: ImpactCertainty;
+  ring: 0 | 1 | 2 | 3; // 0: Root Origin, 1: Direct, 2: Indirect, 3: Healthy / Context
+  lastUpdated: string; // ISO-8601 UTC
+  metricsSummary: string;
+  evidence: BlastEvidenceItem[];
+  explanation: {
+    whyAffected: string;
+    dependencyPath: string[];
+    evidenceSummary: string;
+    caveat: string;
+  };
+}
+
+export interface BlastRadiusEdge {
+  id: string;
+  source: string; // node id (upstream / initiator)
+  target: string; // node id (downstream / affected)
+  kind: BlastEdgeKind;
+  label: string;
+}
+
+export interface BlastRadiusIncident {
+  incidentId: string;
+  title: string;
+  severity: Severity;
+  rootServiceId: string;
+  rootServiceName: string;
+  lastUpdated: string; // ISO-8601 UTC
+  summary: string;
+  nodes: BlastRadiusNode[];
+  edges: BlastRadiusEdge[];
+}

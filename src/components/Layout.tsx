@@ -11,9 +11,10 @@ import {
   ShieldCheck,
   Siren,
   Sun,
+  Target,
   X,
 } from 'lucide-react';
-import type { NavModule, UiPreviewState } from '../types/falcon';
+import type { AiSubView, NavModule, UiPreviewState } from '../types/falcon';
 import { cn, DEMO_NOW_ISO, formatUtc } from '../utils/format';
 import { FalconSceneryFooter } from './ui/FalconSceneryFooter';
 
@@ -30,7 +31,6 @@ export const NAV_ITEMS: Array<{
     id: 'ai-investigation',
     label: 'AI Investigation & Service Map',
     icon: Network,
-    isPlaceholder: true,
   },
   { id: 'reports', label: 'Reports', icon: FileBarChart2 },
 ];
@@ -69,7 +69,9 @@ export function FalconLogo({ compact = false }: { compact?: boolean }) {
 
 export function Layout({
   activeModule,
+  activeAiSubView,
   onNavigate,
+  onNavigateAiSubView,
   uiState,
   onUiStateChange,
   openIncidentsCount,
@@ -78,7 +80,9 @@ export function Layout({
   children,
 }: {
   activeModule: NavModule;
+  activeAiSubView: AiSubView;
   onNavigate: (mod: NavModule) => void;
+  onNavigateAiSubView: (sub: AiSubView) => void;
   uiState: UiPreviewState;
   onUiStateChange: (state: UiPreviewState) => void;
   openIncidentsCount: number;
@@ -123,56 +127,67 @@ export function Layout({
           const Icon = item.icon;
           const isActive = activeModule === item.id;
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleSelect(item.id)}
-              className={cn(
-                'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-all cursor-pointer',
-                isActive
-                  ? 'bg-[#FCECF0] text-[#A84A71] font-semibold'
-                  : 'text-[#334155] hover:bg-[#FDF1E8] hover:text-[#2C1421]',
-              )}
-              aria-current={isActive ? 'page' : undefined}
-            >
-              {isActive && (
-                <span
-                  className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#A84A71]"
-                  aria-hidden="true"
-                />
-              )}
-              <Icon
+            <div key={item.id}>
+              <button
+                type="button"
+                onClick={() => handleSelect(item.id)}
                 className={cn(
-                  'h-4 w-4 shrink-0 transition-colors',
-                  isActive ? 'text-[#A84A71]' : 'text-[#64748B] group-hover:text-[#A84A71]',
+                  'group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-all cursor-pointer',
+                  isActive
+                    ? 'bg-[#FCECF0] text-[#A84A71] font-semibold'
+                    : 'text-[#334155] hover:bg-[#FDF1E8] hover:text-[#2C1421]',
                 )}
-              />
-              <span className="flex-1 leading-snug">{item.label}</span>
-              {item.id === 'incidents-logs' && openIncidentsCount > 0 && (
-                <span
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {isActive && (
+                  <span
+                    className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#A84A71]"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon
                   className={cn(
-                    'font-mono-tabular inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold',
-                    isActive
-                      ? 'bg-[#A84A71] text-white'
-                      : 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]',
+                    'h-4 w-4 shrink-0 transition-colors',
+                    isActive ? 'text-[#A84A71]' : 'text-[#64748B] group-hover:text-[#A84A71]',
                   )}
-                >
-                  {openIncidentsCount}
-                </span>
+                />
+                <span className="flex-1 leading-snug">{item.label}</span>
+                {item.id === 'incidents-logs' && openIncidentsCount > 0 && (
+                  <span
+                    className={cn(
+                      'font-mono-tabular inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold',
+                      isActive
+                        ? 'bg-[#A84A71] text-white'
+                        : 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]',
+                    )}
+                  >
+                    {openIncidentsCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Nested sub-item under AI Investigation & Service Map (no new top-level module) */}
+              {item.id === 'ai-investigation' && (
+                <div className="mt-1 ml-6 space-y-0.5 border-l border-[#F2DFD5] pl-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigateAiSubView('impact-intelligence');
+                      setMobileMenuOpen(false);
+                    }}
+                    className={cn(
+                      'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[11.5px] font-medium transition-colors cursor-pointer',
+                      isActive && activeAiSubView === 'impact-intelligence'
+                        ? 'bg-[#FDF1E8] text-[#A84A71] font-semibold'
+                        : 'text-[#64748B] hover:bg-[#FDF1E8] hover:text-[#2C1421]',
+                    )}
+                  >
+                    <Target className="h-3.5 w-3.5 shrink-0" />
+                    <span className="leading-tight">Impact & Predictive Intelligence</span>
+                  </button>
+                </div>
               )}
-              {item.isPlaceholder && (
-                <span
-                  className={cn(
-                    'rounded-md border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider',
-                    isActive
-                      ? 'border-[#FBC3A2] bg-white text-[#A84A71]'
-                      : 'border-[#F2DFD5] bg-[#FDF1E8] text-[#64748B]',
-                  )}
-                >
-                  Soon
-                </span>
-              )}
-            </button>
+            </div>
           );
         })}
       </nav>

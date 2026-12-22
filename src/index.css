@@ -483,8 +483,12 @@
   background-color: rgba(16, 185, 129, 0.13) !important;
 }
 [data-theme="dark"] .bg-\[\#FFFBEB\]\/70,
+[data-theme="dark"] .bg-\[\#FFFBEB\]\/65,
 [data-theme="dark"] .bg-\[\#FFFBEB\]\/40 {
   background-color: rgba(245, 158, 11, 0.13) !important;
+}
+[data-theme="dark"] .bg-\[\#FFF7ED\]\/55 {
+  background-color: rgba(249, 115, 22, 0.13) !important;
 }
 [data-theme="dark"] .bg-\[\#FDF9F7\],
 [data-theme="dark"] .bg-\[\#FFF8F4\]\/90 {
