@@ -1,0 +1,6 @@
+﻿"""Service/API version metadata."""
+
+ADAPTER_VERSION = "0.2.0"
+SCHEMA_VERSION = "1.0.0"
+WORKFLOW_VERSION = "0.1.0"
+PROMPT_VERSION = "2026-12-19.v1"

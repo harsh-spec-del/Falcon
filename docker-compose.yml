@@ -1,4 +1,53 @@
-environment:
-  POSTGRES_DB: ${POSTGRES_DB}
-  POSTGRES_USER: ${POSTGRES_USER}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+﻿services:
+  postgres:
+    image: postgres:17
+    container_name: falcon-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-falcon}
+      POSTGRES_USER: ${POSTGRES_USER:-falcon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-falcon_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-falcon} -d ${POSTGRES_DB:-falcon}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: falcon-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-falcon}
+      POSTGRES_USER: ${POSTGRES_USER:-falcon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-falcon_dev_password}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-falcon}:${POSTGRES_PASSWORD:-falcon_dev_password}@postgres:5432/${POSTGRES_DB:-falcon}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: falcon-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+  simulator:
+    build: ./simulator
+    container_name: falcon-simulator
+    depends_on:
+      - backend
+    environment:
+      FALCON_INGEST_URL: http://backend:8000/api/v1/signals
+    ports:
+      - "8001:8001"
+
+volumes:
+  postgres_data:

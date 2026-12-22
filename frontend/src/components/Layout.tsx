@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Activity,
   ArrowRight,
   FileBarChart2,
   FlaskConical,
   LayoutDashboard,
+  Loader2,
   Menu,
   Network,
+  Play,
   ShieldCheck,
   Siren,
   X,
@@ -65,6 +67,8 @@ export function Layout({
   uiState,
   onUiStateChange,
   openIncidentsCount,
+  onSimulate,
+  simState,
   children,
 }: {
   activeModule: NavModule;
@@ -72,6 +76,8 @@ export function Layout({
   uiState: UiPreviewState;
   onUiStateChange: (state: UiPreviewState) => void;
   openIncidentsCount: number;
+  onSimulate: () => void;
+  simState: { status: 'idle' | 'running' | 'success' | 'error'; message: string; signalId?: string };
   children: React.ReactNode;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -85,7 +91,6 @@ export function Layout({
 
   const sidebarContent = (
     <div className="flex h-full flex-col border-r border-[#E5E9F2] bg-white text-[#0D121F]">
-      {/* Brand */}
       <div className="flex h-16 items-center justify-between border-b border-[#EEF2F7] px-5">
         <button
           type="button"
@@ -104,7 +109,6 @@ export function Layout({
         </button>
       </div>
 
-      {/* Primary Nav — EXACTLY 5 items in exact required order */}
       <nav className="flex-1 space-y-1 px-3 py-5" aria-label="Primary">
         <p className="eyebrow px-3 pb-2 text-[#94A3B8]">Platform</p>
         {NAV_ITEMS.map((item) => {
@@ -153,7 +157,6 @@ export function Layout({
         })}
       </nav>
 
-      {/* Bottom Read-Only / Demo Context Card */}
       <div className="border-t border-[#EEF2F7] p-4">
         <div className="rounded-2xl border border-[#E5E9F2] bg-[#F7F8FC] p-3.5">
           <div className="flex items-center gap-2 text-[11px] font-semibold text-[#047857]">
@@ -165,21 +168,21 @@ export function Layout({
           </p>
         </div>
         <div className="mt-3 flex items-center justify-between px-1 text-[10px] text-[#94A3B8]">
-          <span className="font-mono-tabular">UI v0.2 · DEMO</span>
+          <span className="font-mono-tabular">UI v0.2 A� DEMO</span>
           <span className="font-mono-tabular">UTC</span>
         </div>
       </div>
     </div>
   );
 
+  const simBusy = simState.status === 'running';
+
   return (
     <div className="flex min-h-screen bg-[#F7F8FC] text-[#0D121F]">
-      {/* Desktop White Architectural Sidebar */}
       <aside className="no-print hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-[258px]">
         {sidebarContent}
       </aside>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="no-print fixed inset-0 z-50 lg:hidden">
           <div
@@ -192,9 +195,7 @@ export function Layout({
         </div>
       )}
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-[258px]">
-        {/* Frosted Pure White Top Bar */}
         <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#E5E9F2] bg-white/88 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -216,7 +217,24 @@ export function Layout({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Preview UI State Switcher */}
+            <div className="flex flex-col items-end gap-1 sm:flex">
+              <button
+                type="button"
+                onClick={onSimulate}
+                disabled={simBusy}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0A0F24] px-3.5 py-2 text-[11px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(10,15,36,0.8)] transition-colors hover:bg-[#0038FF] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                title="Generate and ingest a random fault signal into the live backend"
+              >
+                {simBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
+                {simBusy ? 'Simulating...' : 'Simulate Random Workflow'}
+              </button>
+              {simState.message && (
+                <span className={cn('max-w-[260px] truncate text-[10px] font-medium', simState.status === 'error' ? 'text-[#DC2626]' : simState.status === 'success' ? 'text-[#047857]' : 'text-[#64748B]')}>
+                  {simState.message}
+                </span>
+              )}
+            </div>
+
             <div
               className="hidden items-center gap-0.5 rounded-full border border-[#E2E8F0] bg-[#F7F8FC] p-0.5 md:flex"
               title="Preview dashboard states (Normal, Loading, Error)"
@@ -238,7 +256,7 @@ export function Layout({
               ))}
             </div>
 
-            <span className="hidden items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#334155] shadow-2xs sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#334155] shadow-2xs xl:inline-flex">
               <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
               Read-only
             </span>
@@ -250,7 +268,6 @@ export function Layout({
           </div>
         </header>
 
-        {/* BigPanda-style Electric Cobalt Status Ribbon */}
         <div className="no-print flex items-center justify-center gap-2 bg-[#0038FF] px-4 py-1.5 text-center text-[11.5px] font-medium text-white">
           <span className="truncate">
             <strong>{openIncidentsCount} active incidents</strong> under read-only observation using simulated demo telemetry.
@@ -265,24 +282,28 @@ export function Layout({
           </button>
         </div>
 
-        {/* Page Body */}
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {children}
         </main>
 
-        {/* Animated Falcon Scenery Playground (BigPanda Panda Playground parallel) */}
         <FalconSceneryFooter />
 
-        {/* Crisp Minimal Light Footer */}
         <footer className="no-print border-t border-[#E5E9F2] bg-white px-4 py-3.5 text-[11px] text-[#64748B] sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
             <span>
-              <strong className="text-[#0D121F]">FALCON</strong> · Read-Only Incident Intelligence Platform · Simulated/demo data only (not live FedEx data).
+              <strong className="text-[#0D121F]">FALCON</strong> A� Read-Only Incident Intelligence Platform A� Simulated/demo data only (not live FedEx data).
             </span>
             <span className="font-mono-tabular">All timestamps in UTC</span>
           </div>
         </footer>
       </div>
+
+      {simState.message && (
+        <div className={cn('fixed bottom-4 right-4 z-40 max-w-sm rounded-xl border px-4 py-3 text-xs shadow-lg backdrop-blur', simState.status === 'error' ? 'border-[#FECACA] bg-[#FEF2F2]/95 text-[#B91C1C]' : simState.status === 'success' ? 'border-[#A7F3D0] bg-[#ECFDF5]/95 text-[#047857]' : 'border-[#CBD5E1] bg-white/95 text-[#334155]')}>
+          <p className="font-semibold">{simBusy ? 'Simulating workflow' : simState.status === 'error' ? 'Simulation failed' : 'Workflow simulated'}</p>
+          <p className="mt-1 break-words">{simState.message}</p>
+        </div>
+      )}
     </div>
   );
 }

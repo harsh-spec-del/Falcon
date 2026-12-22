@@ -5,3 +5,7 @@ psycopg[binary]
 alembic
 pydantic-settings
 python-dotenv
+psycopg2-binary
+psycopg2-binary
+
+httpx
