@@ -82,7 +82,7 @@ def save_investigation_package(
     for ev in res.get("evidence_collected", []):
         db.add(
             EvidenceRecord(
-                evidence_id=ev["evidence_id"],
+                evidence_id=f"{investigation_id}_{ev['evidence_id']}",
                 investigation_id=investigation_id,
                 operation_id=ev["operation_id"],
                 source_name=ev["source_name"],
