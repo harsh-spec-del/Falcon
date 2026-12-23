@@ -138,7 +138,7 @@ export function Reports({
         <button
           type="button"
           onClick={() => setOutcomeFilter('Insufficient Evidence')}
-          className="card-surface relative overflow-hidden p-5 text-left hover:border-[#CBD5E1] transition-colors cursor-pointer"
+          className="card-surface relative overflow-hidden p-5 text-left hover:border-[#E6C7BA] transition-colors cursor-pointer"
         >
           <div className="absolute inset-x-0 top-0 h-[3px] bg-[#64748B]" />
           <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#64748B]">
@@ -153,18 +153,18 @@ export function Reports({
 
       {/* Reports List */}
       <section className="card-surface overflow-hidden">
-        <div className="border-b border-[#E2E8F0] px-6 py-4 space-y-4">
+        <div className="border-b border-[#F2DFD5] px-6 py-4 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <Eyebrow dotColor="#0038FF">Investigation Reports</Eyebrow>
-              <h2 className="font-display mt-1 text-lg font-bold text-[#0D121F]">
+              <Eyebrow dotColor="#A84A71">Investigation Reports</Eyebrow>
+              <h2 className="font-display mt-1 text-lg font-bold text-[#2C1421]">
                 Review & Export Reports
               </h2>
               <p className="mt-0.5 text-xs text-[#64748B]">
                 Every report explicitly separates confirmed facts, suspected causes, and missing evidence.
               </p>
             </div>
-            <span className="font-mono-tabular rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
+            <span className="font-mono-tabular rounded-full border border-[#F2DFD5] bg-[#FDF1E8] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
               {filteredReports.length} / {INVESTIGATION_REPORTS.length} reports
             </span>
           </div>
@@ -177,7 +177,7 @@ export function Reports({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search report ID, incident, or service..."
-                className="w-full rounded-xl border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-xs text-[#0D121F] placeholder:text-[#94A3B8] focus:border-[#0038FF] focus:outline-none focus:ring-2 focus:ring-[#0038FF]/15"
+                className="w-full rounded-xl border border-[#E6C7BA] bg-white py-2 pl-9 pr-3 text-xs text-[#2C1421] placeholder:text-[#94A3B8] focus:border-[#A84A71] focus:outline-none focus:ring-2 focus:ring-[#A84A71]/15"
               />
             </div>
 
@@ -190,8 +190,8 @@ export function Reports({
                   className={cn(
                     'rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer',
                     outcomeFilter === o
-                      ? 'border-[#0038FF] bg-[#0038FF] text-white'
-                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1] hover:text-[#0D121F]',
+                      ? 'border-[#A84A71] bg-[#A84A71] text-white'
+                      : 'border-[#F2DFD5] bg-white text-[#475569] hover:border-[#E6C7BA] hover:text-[#2C1421]',
                   )}
                 >
                   {o === 'all' ? 'All Outcomes' : o}
@@ -215,76 +215,76 @@ export function Reports({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left">
+            <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
-                  <th className="px-5 py-3">Report Title / ID</th>
-                  <th className="px-3 py-3">Linked Incident</th>
-                  <th className="px-3 py-3">Affected Service</th>
-                  <th className="px-3 py-3 whitespace-nowrap">Generated (UTC)</th>
-                  <th className="px-3 py-3">Outcome</th>
-                  <th className="px-5 py-3 text-right">Actions</th>
+                <tr className="border-b border-[#F2DFD5] bg-[#FDF1E8] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
+                  <th className="px-4 py-3">Report Title / ID</th>
+                  <th className="px-2.5 py-3">Linked Incident</th>
+                  <th className="px-2.5 py-3">Affected Service</th>
+                  <th className="px-2.5 py-3 whitespace-nowrap">Generated (UTC)</th>
+                  <th className="px-2.5 py-3">Outcome</th>
+                  <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7] text-[12.5px]">
+              <tbody className="divide-y divide-[#FDF1E8] text-[12px]">
                 {filteredReports.map((rpt) => (
                   <tr
                     key={rpt.id}
-                    className="group hover:bg-[#F5F7FD] transition-colors"
+                    className="group hover:bg-[#FDF1E8] transition-colors"
                   >
-                    <td className="px-5 py-3.5 min-w-[210px]">
+                    <td className="px-4 py-3.5 max-w-[230px]">
                       <button
                         type="button"
                         onClick={() => setSelectedReportId(rpt.id)}
                         className="text-left cursor-pointer"
                       >
-                        <p className="font-mono-tabular text-[11px] font-bold text-[#0038FF]">
+                        <p className="font-mono-tabular text-[11px] font-bold text-[#A84A71]">
                           {rpt.id}
                         </p>
-                        <p className="mt-0.5 font-semibold leading-snug text-[#0D121F] group-hover:text-[#0038FF] transition-colors">
+                        <p className="mt-0.5 font-semibold leading-snug text-[#2C1421] group-hover:text-[#A84A71] transition-colors">
                           {rpt.title}
                         </p>
                       </button>
                     </td>
-                    <td className="px-3 py-3.5">
+                    <td className="px-2.5 py-3.5">
                       <button
                         type="button"
                         onClick={() => onOpenIncident(rpt.incidentId)}
-                        className="font-mono-tabular text-xs font-semibold text-[#0038FF] hover:underline cursor-pointer"
+                        className="font-mono-tabular text-xs font-semibold text-[#A84A71] hover:underline cursor-pointer"
                       >
                         {rpt.incidentId}
                       </button>
-                      <p className="mt-0.5 text-[11px] text-[#64748B] max-w-[155px] truncate">
+                      <p className="mt-0.5 text-[11px] text-[#64748B] max-w-[125px] truncate">
                         {rpt.incidentTitle}
                       </p>
                     </td>
-                    <td className="px-3 py-3.5">
-                      <p className="font-mono-tabular text-[11.5px] font-medium text-[#0D121F] whitespace-nowrap">
+                    <td className="px-2.5 py-3.5">
+                      <p className="font-mono-tabular text-[11px] font-medium text-[#2C1421] whitespace-nowrap">
                         {rpt.affectedService}
                       </p>
                       <div className="mt-1">
                         <EnvTag env={rpt.environment} />
                       </div>
                     </td>
-                    <td className="px-3 py-3.5 font-mono-tabular text-[11.5px] text-[#64748B] whitespace-nowrap">
+                    <td className="px-2.5 py-3.5 font-mono-tabular text-[11px] text-[#64748B] whitespace-nowrap">
                       {formatUtc(rpt.generatedAt, { compact: true })}
                     </td>
-                    <td className="px-3 py-3.5">
+                    <td className="px-2.5 py-3.5">
                       <OutcomeBadge outcome={rpt.outcome} />
                     </td>
-                    <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => setSelectedReportId(rpt.id)}
-                          className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0D121F] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+                          className="rounded-lg border border-[#E6C7BA] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#2C1421] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
                         >
                           Open
                         </button>
                         <button
                           type="button"
                           onClick={() => handleExportPdf(rpt)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#0A0F24] px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#0038FF] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#2C1421] px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#A84A71] transition-colors cursor-pointer"
                         >
                           <Download className="h-3 w-3" />
                           PDF
@@ -322,7 +322,7 @@ function ReportDetailView({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0D121F] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6C7BA] bg-white px-3.5 py-2 text-xs font-semibold text-[#2C1421] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Reports List
@@ -330,19 +330,19 @@ function ReportDetailView({
 
         <div className="flex items-center gap-3">
           {exportNotice && (
-            <span className="text-xs font-medium text-[#0038FF]">{exportNotice}</span>
+            <span className="text-xs font-medium text-[#A84A71]">{exportNotice}</span>
           )}
           <button
             type="button"
             onClick={() => onOpenIncident(report.incidentId)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0D121F] hover:border-[#0038FF] hover:text-[#0038FF] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6C7BA] bg-white px-3.5 py-2 text-xs font-semibold text-[#2C1421] hover:border-[#A84A71] hover:text-[#A84A71] transition-colors cursor-pointer"
           >
             View Linked Incident ({report.incidentId})
           </button>
           <button
             type="button"
             onClick={onExport}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,56,255,0.8)] hover:bg-[#002ED6] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#A84A71] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(168,74,113,0.8)] hover:bg-[#8C385B] transition-colors cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             Export PDF
@@ -351,8 +351,8 @@ function ReportDetailView({
       </div>
 
       {/* Print-only Brand Header */}
-      <div className="print-only mb-4 border-b border-[#CBD5E1] pb-3">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#0038FF]">
+      <div className="print-only mb-4 border-b border-[#E6C7BA] pb-3">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#A84A71]">
           FALCON · Read-Only Incident Intelligence Report (Demo Data)
         </p>
         <p className="font-mono-tabular mt-1 text-[11px] text-[#64748B]">
@@ -363,14 +363,14 @@ function ReportDetailView({
       {/* Report Document Body */}
       <article className="card-surface print-surface overflow-hidden">
         {/* Header */}
-        <div className="border-b border-[#E2E8F0] bg-[#0A0F24] px-6 py-6 text-white sm:px-8">
+        <div className="border-b border-[#F2DFD5] bg-[#2C1421] px-6 py-6 text-white sm:px-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono-tabular inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#93C5FD]">
+            <span className="font-mono-tabular inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#FBC3A2]">
               <FileBarChart2 className="h-3 w-3" />
               {report.id}
             </span>
             <OutcomeBadge outcome={report.outcome} />
-            <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-[#CBD5E1]">
+            <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-[#E6C7BA]">
               Diagnostic Support: {report.confidenceLabel}
             </span>
             <EnvTag env={report.environment} />
@@ -379,7 +379,7 @@ function ReportDetailView({
           <h2 className="font-display mt-3 text-2xl font-extrabold text-white">
             {report.title}
           </h2>
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#CBD5E1]">
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#E6C7BA]">
             <span>
               Incident: <strong className="font-mono-tabular text-white">{report.incidentId}</strong>
             </span>
@@ -395,13 +395,13 @@ function ReportDetailView({
         <div className="p-6 sm:p-8 space-y-8">
           {/* Incident & Impact Summary */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-5">
-              <Eyebrow dotColor="#0038FF">Incident Summary</Eyebrow>
+            <div className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-5">
+              <Eyebrow dotColor="#A84A71">Incident Summary</Eyebrow>
               <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
                 {report.incidentSummary}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-5">
+            <div className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-5">
               <Eyebrow dotColor="#F97316">Impact Summary</Eyebrow>
               <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
                 {report.impactSummary}
@@ -425,14 +425,14 @@ function ReportDetailView({
                 {report.investigationSteps.map((st) => (
                   <div
                     key={st.stepNumber}
-                    className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-white p-3.5"
+                    className="flex items-start gap-3 rounded-xl border border-[#F2DFD5] bg-white p-3.5"
                   >
-                    <span className="font-mono-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EBF0FF] text-[11px] font-bold text-[#0038FF]">
+                    <span className="font-mono-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FCECF0] text-[11px] font-bold text-[#A84A71]">
                       {st.stepNumber}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-bold text-[#0D121F]">{st.title}</p>
+                        <p className="text-xs font-bold text-[#2C1421]">{st.title}</p>
                         <span
                           className={cn(
                             'rounded px-1.5 py-0.5 text-[10px] font-semibold',
@@ -456,7 +456,7 @@ function ReportDetailView({
 
           {/* Epistemic Separation: Confirmed Facts vs Suspected Causes vs Missing Evidence */}
           <section className="space-y-4">
-            <Eyebrow dotColor="#0D121F">
+            <Eyebrow dotColor="#2C1421">
               Evidence Separation · Facts vs Hypotheses vs Gaps
             </Eyebrow>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -499,7 +499,7 @@ function ReportDetailView({
               </div>
 
               {/* Missing Evidence / Unresolved Questions */}
-              <div className="rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-5">
+              <div className="rounded-xl border border-[#E6C7BA] bg-[#FDF1E8] p-5">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#334155]">
                   <HelpCircle className="h-4 w-4 shrink-0 text-[#64748B]" />
                   <span>Unresolved Questions / Gaps</span>
@@ -546,7 +546,7 @@ function ReportDetailView({
                 {report.isRootCauseConfirmed ? 'Confirmed Root Cause' : 'Not Confirmed'}
               </span>
             </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#0D121F] font-medium">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#2C1421] font-medium">
               {report.rootCauseAssessment}
             </p>
           </section>
@@ -558,18 +558,18 @@ function ReportDetailView({
               {report.affectedComponents.map((comp) => (
                 <div
                   key={comp.name}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-4"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-4"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono-tabular text-xs font-bold text-[#0D121F]">
+                      <span className="font-mono-tabular text-xs font-bold text-[#2C1421]">
                         {comp.name}
                       </span>
                       <ServiceTypeBadge type={comp.type} />
                     </div>
                     <p className="mt-1.5 text-xs text-[#475569]">{comp.impact}</p>
                   </div>
-                  <span className="shrink-0 rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#475569]">
+                  <span className="shrink-0 rounded-md border border-[#F2DFD5] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#475569]">
                     {comp.relationship}
                   </span>
                 </div>
@@ -579,11 +579,11 @@ function ReportDetailView({
 
           {/* Supporting Evidence Table */}
           <section>
-            <Eyebrow dotColor="#0038FF">Supporting Evidence & Source References</Eyebrow>
-            <div className="mt-3 overflow-x-auto rounded-xl border border-[#E2E8F0]">
+            <Eyebrow dotColor="#A84A71">Supporting Evidence & Source References</Eyebrow>
+            <div className="mt-3 overflow-x-auto rounded-xl border border-[#F2DFD5]">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
+                  <tr className="border-b border-[#F2DFD5] bg-[#FDF1E8] text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                     <th className="px-4 py-2.5">Evidence ID</th>
                     <th className="px-4 py-2.5">Source</th>
                     <th className="px-4 py-2.5">Observed (UTC)</th>
@@ -591,14 +591,14 @@ function ReportDetailView({
                     <th className="px-4 py-2.5 text-right">Reliability</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF2F7] text-xs">
+                <tbody className="divide-y divide-[#FDF1E8] text-xs">
                   {report.supportingEvidence.map((ev) => (
                     <tr key={ev.evidenceId}>
-                      <td className="px-4 py-3 font-mono-tabular font-bold text-[#0038FF] whitespace-nowrap">
+                      <td className="px-4 py-3 font-mono-tabular font-bold text-[#A84A71] whitespace-nowrap">
                         {ev.evidenceId}
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-mono-tabular font-medium text-[#0D121F]">
+                        <p className="font-mono-tabular font-medium text-[#2C1421]">
                           {ev.sourceName}
                         </p>
                         <p className="text-[10px] uppercase tracking-wider text-[#64748B]">
@@ -611,7 +611,7 @@ function ReportDetailView({
                       <td className="px-4 py-3 text-[#334155]">
                         <span>{ev.observation}</span>
                         {ev.redacted && (
-                          <span className="ml-2 inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] text-[#475569]">
+                          <span className="ml-2 inline-flex items-center gap-1 rounded border border-[#F2DFD5] bg-[#FDF1E8] px-1.5 py-0.5 text-[10px] text-[#475569]">
                             <Lock className="h-2.5 w-2.5 text-[#059669]" />
                             Redacted
                           </span>
@@ -634,17 +634,17 @@ function ReportDetailView({
               {report.alternativeHypotheses.map((alt, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#E2E8F0] bg-white p-4"
+                  className="rounded-xl border border-[#F2DFD5] bg-white p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-[#0D121F]">{alt.hypothesis}</p>
+                    <p className="text-xs font-bold text-[#2C1421]">{alt.hypothesis}</p>
                     <span
                       className={cn(
                         'rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold',
                         alt.status === 'Ruled Out'
-                          ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]'
+                          ? 'border-[#F2DFD5] bg-[#F1F5F9] text-[#475569]'
                           : alt.status === 'Partially Supported'
-                          ? 'border-[#C7D7FE] bg-[#EBF0FF] text-[#0038FF]'
+                          ? 'border-[#FBC3A2] bg-[#FCECF0] text-[#A84A71]'
                           : 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]',
                       )}
                     >
@@ -658,7 +658,7 @@ function ReportDetailView({
           </section>
 
           {/* Advisory & Usage Footer */}
-          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4 text-[11px] text-[#64748B]">
+          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2DFD5] pt-4 text-[11px] text-[#64748B]">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#334155]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
               Read-only advisory report · No remediation executed automatically
