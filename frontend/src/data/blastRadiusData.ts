@@ -1,10 +1,10 @@
 import type { BlastRadiusIncident } from '../types/falcon';
 
 /**
- * Synthetic demo datasets for the Interactive Blast Radius Visualizer.
+ * Synthetic datasets for the Interactive Blast Radius Visualizer.
  * Separated cleanly from UI/graph components so live Ingestion API data can drop in later.
  *
- * All dependencies, metrics, and impact classifications below are DEMO DATA only —
+ * All dependencies, metrics, and impact classifications below are SCENARIO DATA only —
  * never claim these synthetic relationships are live production findings.
  */
 export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
@@ -16,7 +16,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
     rootServiceName: 'Payment API',
     lastUpdated: '2026-12-22T04:12:00Z',
     summary:
-      'Synthetic demo scenario where Payment API stops serving checkout authorizations, directly degrading Order Processing, Payment Database, Message Queue, and Authentication Service, with indirect propagation into Inventory Service, Notification Service, and Data Pipeline.',
+      'Synthetic scenario where Payment API stops serving checkout authorizations, directly degrading Order Processing, Payment Database, Message Queue, and Authentication Service, with indirect propagation into Inventory Service, Notification Service, and Data Pipeline.',
     nodes: [
       {
         id: 'payment-api',
@@ -51,7 +51,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
           evidenceSummary:
             'Corroborated by 6 consecutive failed synthetic health probes and thread-pool saturation metrics.',
           caveat:
-            'Demo fixture only — underlying trigger inside Payment API requires deeper log/trace inspection.',
+            'Scenario fixture only — underlying trigger inside Payment API requires deeper log/trace inspection.',
         },
       },
       // Ring 1 — Directly Affected
@@ -80,7 +80,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
           dependencyPath: ['Payment API', 'Order Processing'],
           evidenceSummary:
             'Service logs directly record upstream HTTP 503 responses from Payment API starting 28 seconds after origin onset.',
-          caveat: 'Confirmed impact based on synthetic demo telemetry; non-payment order reads continue.',
+          caveat: 'Confirmed impact based on synthetic telemetry; non-payment order reads continue.',
         },
       },
       {
@@ -279,7 +279,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
             'Customer Database is queried by Order Processing and Authentication Service for profile reads, but shows no degradation during INC-2041.',
           dependencyPath: ['Order Processing', 'Customer Database'],
           evidenceSummary: 'Steady 19 ms query latency and 41% pool utilization confirm healthy operation.',
-          caveat: 'No observed impact in this demo snapshot.',
+          caveat: 'No observed impact in this scenario snapshot.',
         },
       },
       {
@@ -334,7 +334,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
     rootServiceName: 'Payment Database',
     lastUpdated: '2026-12-22T03:45:00Z',
     summary:
-      'Synthetic demo scenario where Payment Database hits 98% connection pool saturation, directly slowing Payment API and Data Pipeline while indirectly impacting Order Processing.',
+      'Synthetic scenario where Payment Database hits 98% connection pool saturation, directly slowing Payment API and Data Pipeline while indirectly impacting Order Processing.',
     nodes: [
       {
         id: 'payment-db',
@@ -360,7 +360,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
             'Payment Database reached connection pool exhaustion, rejecting new transaction sessions from dependent services.',
           dependencyPath: ['Payment Database (Origin)'],
           evidenceSummary: 'Telemetry shows 197/200 active slots occupied with 46 waiting clients.',
-          caveat: 'Simulated demo incident — root query fingerprint requires read-only DBA review.',
+          caveat: 'Simulated incident — root query fingerprint requires DBA review.',
         },
       },
       {
@@ -387,7 +387,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
             'Payment API depends directly on Payment Database for ledger writes and fails to acquire connections during pool saturation.',
           dependencyPath: ['Payment Database', 'Payment API'],
           evidenceSummary: 'Timeout logs align directly with the 03:40 UTC saturation inflection.',
-          caveat: 'Confirmed direct dependency impact in demo fixture.',
+          caveat: 'Confirmed direct dependency impact in scenario fixture.',
         },
       },
       {
@@ -623,7 +623,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
     rootServiceName: 'Message Queue',
     lastUpdated: '2026-12-22T02:20:00Z',
     summary:
-      'Synthetic demo scenario where Message Queue experiences consumer lag spike, directly delaying Notification Service and Data Pipeline while Payment API and databases stay healthy.',
+      'Synthetic scenario where Message Queue experiences consumer lag spike, directly delaying Notification Service and Data Pipeline while Payment API and databases stay healthy.',
     nodes: [
       {
         id: 'message-queue',
@@ -648,7 +648,7 @@ export const BLAST_RADIUS_INCIDENTS: BlastRadiusIncident[] = [
           whyAffected: 'Originating lag bottleneck inside Message Queue consumer group.',
           dependencyPath: ['Message Queue (Origin)'],
           evidenceSummary: 'Offset metrics confirm 310s lag on primary event topic.',
-          caveat: 'Demo scenario — no message loss observed.',
+          caveat: 'Scenario — no message loss observed.',
         },
       },
       {

@@ -134,13 +134,13 @@ export function Overview({
     <div className="space-y-7">
       {/* 1. BigPanda-style Airy Centered Light Hero */}
       <section className="light-hero-wash rounded-3xl border border-[#F2DFD5] px-6 py-10 text-center sm:px-10 sm:py-12">
-        <Eyebrow dotColor="#A84A71">Read-Only Incident Intelligence · Demo Environment</Eyebrow>
+        <Eyebrow dotColor="#A84A71">Incident Intelligence</Eyebrow>
         <h2 className="font-display mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-[#2C1421] sm:text-[42px] sm:leading-[1.08]">
           Infrastructure on{' '}
           <span className="text-[#A84A71]">clear sight.</span>
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
-          {healthyCount} of {totalServices} services are healthy across production, staging, and demo clusters. Track alerts, inspect evidence-backed logs, and export structured reports.
+          {healthyCount} of {totalServices} services are healthy across production and staging environments. Track alerts, inspect evidence-backed logs, and export structured reports.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button
@@ -396,7 +396,7 @@ export function Overview({
               {healthyPct}%
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
-              of monitored demo services are passing health checks right now.
+              of monitored services are passing health checks right now.
             </p>
           </div>
           <div className="mt-6 border-t border-white/12 pt-5">
@@ -559,7 +559,7 @@ export function Overview({
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-lg">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FEECC2]">
-                FALCON Core · Unified Read-Only Surface
+                FALCON Core · Unified Observability Surface
               </p>
               <h4 className="font-display mt-2 text-2xl font-extrabold text-white">
                 {totalServices} Monitored Services, One Unified View
@@ -687,7 +687,7 @@ export function Overview({
             </div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse-soft" />
-              Demo feed
+              Activity feed
             </span>
           </div>
 

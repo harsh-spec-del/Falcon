@@ -253,7 +253,7 @@ function FixtureModeBanner({ scenarioCount }: { scenarioCount: number | null }) 
           </p>
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-md border border-[#FDE68A] bg-white/70 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#92400E]">
-              <ShieldCheck className="h-3 w-3" /> Read-only
+              <ShieldCheck className="h-3 w-3" /> Observability
             </span>
             <span className="rounded-md border border-[#FDE68A] bg-white/70 px-1.5 py-0.5 font-mono-tabular text-[9.5px] font-bold uppercase tracking-wide text-[#92400E]">
               Temporary Team C stand-in
@@ -311,7 +311,7 @@ function RunningPanel({
         <p className="mt-2 max-w-xl text-[12.5px] leading-relaxed text-[#64748B]">
           {runMeta.mode === 'demo' ? 'Development scenario' : 'Custom signal'}:{' '}
           <span className="font-semibold text-[#334155]">{runMeta.label}</span>. The temporary FastAPI adapter is
-          executing triage, planning, read-only fixture collection, validation, reasoning, and report assembly
+          executing triage, planning, evidence collection, validation, reasoning, and report assembly
           server-side.
         </p>
 
@@ -332,7 +332,7 @@ function RunningPanel({
           {[
             'Triage',
             'Planning',
-            'Read-only fixture collection',
+            'Evidence collection',
             'Evidence validation',
             'Hypotheses & evaluation',
             'Root cause analysis',
@@ -403,7 +403,7 @@ function ErrorPanel({
             {runMeta && (
               <span>
                 <span className="font-bold uppercase tracking-[0.07em]">Request:</span>{' '}
-                {runMeta.mode === 'demo' ? 'One-click demo' : 'Custom signal'} · {runMeta.label}
+                {runMeta.mode === 'demo' ? 'One-click scenario' : 'Custom signal'} · {runMeta.label}
               </span>
             )}
             <span>
@@ -663,7 +663,7 @@ export function AIInvestigation() {
 
     if (!selectedScenario) {
       setValidationError({
-        message: 'Development scenario metadata is unavailable, so declared read-only sources cannot be attached.',
+        message: 'Development scenario metadata is unavailable, so declared sources cannot be attached.',
         details: ['Refresh service status and try again.'],
       });
       return;
@@ -755,7 +755,7 @@ export function AIInvestigation() {
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#64748B]">
               Run a one-click development scenario or submit a normalized signal to Team B’s real{' '}
               <span className="font-mono-tabular text-[11.5px] text-[#475569]">InvestigationOrchestrator</span> through
-              the temporary read-only FastAPI adapter. Every displayed finding, evidence item, graph step, and report
+              the temporary FastAPI adapter. Every displayed finding, evidence item, graph step, and report
               comes from the returned <span className="font-mono-tabular text-[11.5px] text-[#475569]">InvestigationPackage</span>.
             </p>
           </div>
@@ -816,8 +816,7 @@ export function AIInvestigation() {
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] leading-relaxed text-[#64748B]">
         <span className="inline-flex items-start gap-1.5">
           <Info className="mt-0.5 h-3 w-3 shrink-0" />
-          Temporary Team C stand-in adapter · read-only: GET /health · GET /api/v1/scenarios · POST
-          /api/v1/investigations/demo · POST /api/v1/investigations
+          Team C adapter · GET /health · GET /api/v1/scenarios · POST /api/v1/investigations
         </span>
         <span className="font-mono-tabular">API base: {API_BASE_URL} · client timeout: {INVESTIGATION_TIMEOUT_LABEL}</span>
       </div>

@@ -78,7 +78,7 @@ export function OverviewTab({ result }: { result: InvestigationResult }) {
     actual: boolean;
     expectedForSafePosture: boolean;
   }> = [
-    { label: 'Read-only tools only', actual: safety.read_only_tools_only, expectedForSafePosture: true },
+    { label: 'Observation tools only', actual: safety.read_only_tools_only, expectedForSafePosture: true },
     { label: 'Autonomous remediation executed', actual: safety.autonomous_remediation_executed, expectedForSafePosture: false },
     { label: 'Auto-approved recommendations', actual: safety.auto_approved_recommendations, expectedForSafePosture: false },
     { label: 'Human review required', actual: safety.human_review_required, expectedForSafePosture: true },
@@ -328,7 +328,7 @@ export function OverviewTab({ result }: { result: InvestigationResult }) {
             </ul>
             <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] px-3 py-2 text-[11px] leading-relaxed text-[#475569]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#047857]" />
-              <span>Read-only investigation. No remediation, approval, or write actions are available.</span>
+              <span>Investigation. No remediation, approval, or write actions are available.</span>
             </div>
           </section>
         </div>

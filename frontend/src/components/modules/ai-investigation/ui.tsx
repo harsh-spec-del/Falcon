@@ -261,13 +261,13 @@ export function sourceTypeLabel(value: SourceType | null | undefined): string {
 
 export const GAP_REASON_DESCRIPTIONS: Record<EvidenceGapReason, string> = {
   SOURCE_UNAVAILABLE: 'The source was marked unavailable for this investigation.',
-  TIMEOUT: 'The read-only source query timed out before returning records.',
-  PERMISSION_DENIED: 'Read-only access was denied, or the planned operation was not on the approved allowlist.',
+  TIMEOUT: 'The source query timed out before returning records.',
+  PERMISSION_DENIED: 'Source access was denied, or the planned operation was not on the approved allowlist.',
   EMPTY_RESULT: 'The query succeeded but returned no matching records for the planned service and time window.',
   INVALID_RESPONSE: 'The source returned malformed records that Team B validation rejected.',
   BUDGET_EXHAUSTED: 'The bounded tool-call budget was exhausted before this source could run.',
   CANCELLED: 'The investigation was cancelled before or during this call.',
-  GATEWAY_ERROR: 'The evidence gateway failed while serving the read-only query.',
+  GATEWAY_ERROR: 'The evidence gateway failed while serving the query.',
 };
 
 export interface CausalLinkStyle {

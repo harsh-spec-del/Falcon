@@ -38,6 +38,9 @@
       - backend
     ports:
       - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
 
   simulator:
     build: ./simulator

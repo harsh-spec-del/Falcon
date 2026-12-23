@@ -468,7 +468,7 @@ export const INCIDENTS: IncidentRecord[] = [
     detectedAt: '2026-12-19T03:58:12Z',
     description:
       'Synthetic ingestion pipeline run run-123 terminated with 15,000 failed records after repeated storage permission-denied errors against the landing bucket.',
-    userImpact: 'Demo analytics ingestion stream is halted; no live FedEx customer traffic affected.',
+    userImpact: 'Analytics ingestion stream is halted; no live FedEx customer traffic affected.',
     degradationSummary: 'Pipeline throughput dropped to 0 msg/s; 42,650 messages currently backlogged.',
     availabilityPctDuringIncident: '0.0% (run-123 halted)',
     timeline: [
@@ -538,7 +538,7 @@ export const INCIDENTS: IncidentRecord[] = [
         },
       ],
       caveat:
-        'Unverified hypothesis — live effective IAM policy snapshot is not available in this demo sandbox. Do not treat as confirmed root cause.',
+        'Unverified hypothesis — live effective IAM policy snapshot is not available in this sandbox. Do not treat as confirmed root cause.',
     },
     linkedReportId: 'RPT-2026-104',
   },
@@ -943,7 +943,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     source: 'mock_git_config',
     evidenceId: 'ev-1042-03',
     redactionsApplied: ['author_email'],
-    message: 'Config revision cfg-rev-412 applied in demo sandbox (updated IAM role binding reference).',
+    message: 'Config revision cfg-rev-412 applied in sandbox (updated IAM role binding reference).',
     raw: {
       revision: 'cfg-rev-412',
       repository: 'demo-infra-fixtures',
@@ -961,7 +961,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     environment: 'demo',
     incidentId: 'INC-1042',
     source: 'agent_service',
-    message: 'Read-only IAM policy connector unavailable in demo mode; recorded as missing evidence.',
+    message: 'IAM policy connector unavailable; recorded as missing evidence.',
     raw: {
       connector: 'iam_policy_reader',
       mode: 'MOCK_CONNECTORS=true',
@@ -1243,13 +1243,13 @@ export const INVESTIGATION_REPORTS: InvestigationReport[] = [
     outcome: 'Insufficient Evidence',
     confidenceLabel: 'Medium',
     incidentSummary:
-      'Synthetic pipeline job dataflow-job-01 (run-123) failed after 15,000 record write attempts returned HTTP 403 Permission Denied against the demo landing bucket.',
+      'Synthetic pipeline job dataflow-job-01 (run-123) failed after 15,000 record write attempts returned HTTP 403 Permission Denied against the landing bucket.',
     impactSummary:
-      'Demo ingestion pipeline halted with 42,650 backlogged messages. Zero production or customer-facing systems were affected.',
+      'Ingestion pipeline halted with 42,650 backlogged messages. Zero production or customer-facing systems were affected.',
     investigationOverview:
       'Read-only workflow collected application logs, pipeline execution metadata, and sandbox config revision history. The effective live IAM policy snapshot could not be retrieved from the mock environment, so the root cause cannot be formally confirmed.',
     investigationSteps: [
-      { stepNumber: 1, title: 'Validate & classify signal', status: 'Completed', detail: 'Normalized evt-1001 as Critical pipeline failure in demo environment.' },
+      { stepNumber: 1, title: 'Validate & classify signal', status: 'Completed', detail: 'Normalized evt-1001 as Critical pipeline failure in the sandbox environment.' },
       { stepNumber: 2, title: 'Collect redacted logs & job metadata', status: 'Completed', detail: 'Retrieved 14 log lines and run summary (ev-1042-01, ev-1042-02).' },
       { stepNumber: 3, title: 'Inspect recent configuration diffs', status: 'Completed', detail: 'Identified sandbox IAM binding revision cfg-rev-412 6 minutes before errors started.' },
       { stepNumber: 4, title: 'Fetch live effective IAM policy snapshot', status: 'Partial', detail: 'Connector unavailable in mock mode; logged as explicit evidence gap.' },
@@ -1306,14 +1306,14 @@ export const INVESTIGATION_REPORTS: InvestigationReport[] = [
       {
         hypothesis: 'Expired short-lived workload identity token',
         status: 'Unverified',
-        rationale: 'Could produce similar denials; token issuance logs were not included in demo fixtures.',
+        rationale: 'Could produce similar denials; token issuance logs were not included in fixtures.',
       },
     ],
     unresolvedQuestions: [
       'What is the current effective IAM policy evaluated for the redacted service identity on demo-raw-landing?',
       'Were any workload token rotation errors logged around 03:50–03:58 UTC?',
     ],
-    modelUsageNote: 'Demo deterministic fixture mode · 0 live LLM tokens · 7/30 simulated read-only tool calls.',
+    modelUsageNote: 'Deterministic fixture mode · 0 live LLM tokens · 7/30 simulated tool calls.',
   },
   {
     id: 'RPT-2026-103',
@@ -1371,7 +1371,7 @@ export const INVESTIGATION_REPORTS: InvestigationReport[] = [
       'Which top 5 pods account for the CPU delta on gke-prod-a-node-02?',
       'Are pod anti-affinity constraints missing on recent deployments?',
     ],
-    modelUsageNote: 'Demo deterministic fixture mode · 0 live LLM tokens · 5/30 simulated read-only tool calls.',
+    modelUsageNote: 'Deterministic fixture mode · 0 live LLM tokens · 5/30 simulated tool calls.',
   },
   {
     id: 'RPT-2026-102',
@@ -1435,7 +1435,7 @@ export const INVESTIGATION_REPORTS: InvestigationReport[] = [
     unresolvedQuestions: [
       'Should CI enforce automated backward-compatibility checks on optional billing fields?',
     ],
-    modelUsageNote: 'Demo deterministic fixture mode · 0 live LLM tokens · 9/30 simulated read-only tool calls.',
+    modelUsageNote: 'Deterministic fixture mode · 0 live LLM tokens · 9/30 simulated tool calls.',
   },
   {
     id: 'RPT-2026-101',
@@ -1487,7 +1487,7 @@ export const INVESTIGATION_REPORTS: InvestigationReport[] = [
       },
     ],
     unresolvedQuestions: [],
-    modelUsageNote: 'Demo deterministic fixture mode · 0 live LLM tokens · 6/30 simulated read-only tool calls.',
+    modelUsageNote: 'Deterministic fixture mode · 0 live LLM tokens · 6/30 simulated tool calls.',
   },
 ];
 
@@ -1496,7 +1496,7 @@ export const RECENT_ACTIVITY: ActivityEvent[] = [
     id: 'act-01',
     type: 'incident_created',
     title: 'INC-1042 opened — dataflow-job-01 failure',
-    subtitle: 'Critical · Pipeline storage access denied (demo sandbox)',
+    subtitle: 'Critical · Pipeline storage access denied (sandbox)',
     timestamp: '2026-12-19T03:58:24Z',
     incidentId: 'INC-1042',
     severity: 'Critical',

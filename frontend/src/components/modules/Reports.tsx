@@ -353,7 +353,7 @@ function ReportDetailView({
       {/* Print-only Brand Header */}
       <div className="print-only mb-4 border-b border-[#E6C7BA] pb-3">
         <p className="text-xs font-bold uppercase tracking-widest text-[#A84A71]">
-          FALCON · Read-Only Incident Intelligence Report (Demo Data)
+          FALCON · Incident Intelligence Report
         </p>
         <p className="font-mono-tabular mt-1 text-[11px] text-[#64748B]">
           Report ID: {report.id} · Incident: {report.incidentId} · Generated: {formatUtc(report.generatedAt)}
@@ -661,7 +661,7 @@ function ReportDetailView({
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2DFD5] pt-4 text-[11px] text-[#64748B]">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#334155]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
-              Read-only advisory report · No remediation executed automatically
+              Advisory report · No remediation executed automatically
             </span>
             <span className="font-mono-tabular">{report.modelUsageNote}</span>
           </footer>

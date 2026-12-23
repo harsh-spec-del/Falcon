@@ -32,7 +32,7 @@ function gapsEmptyDescription(result: InvestigationResult): string {
   if (result.status === 'CANCELLED') {
     return 'The investigation was cancelled before gaps could be recorded.';
   }
-  return 'Team B recorded no evidence gaps: every planned read-only source returned usable results. This does not guarantee that all possible telemetry was observed — see Risks & Limitations.';
+  return 'Team B recorded no evidence gaps: every planned source returned usable results. This does not guarantee that all possible telemetry was observed — see Risks & Limitations.';
 }
 
 function GapCard({ gap }: { gap: EvidenceGap }) {

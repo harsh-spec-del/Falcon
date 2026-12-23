@@ -196,7 +196,7 @@ export function InvestigationResults({
                     : 'border-[#CBD5E1] bg-[#F1F5F9] text-[#334155]',
                 )}
               >
-                {runMeta.mode === 'demo' ? 'One-click demo' : 'Custom signal'}
+                {runMeta.mode === 'demo' ? 'One-click scenario' : 'Custom signal'}
               </span>
               <button
                 type="button"
@@ -430,7 +430,7 @@ export function InvestigationResults({
 
       <p className="text-center text-[10.5px] leading-relaxed text-[#64748B]">
         Rendered from the unmodified <span className="font-mono-tabular">InvestigationPackage</span> returned by the
-        read-only API. Timestamps are UTC. Nothing on this screen executes remediation or records an approval.
+        API. Timestamps are UTC. Nothing on this screen executes remediation or records an approval.
       </p>
     </div>
   );

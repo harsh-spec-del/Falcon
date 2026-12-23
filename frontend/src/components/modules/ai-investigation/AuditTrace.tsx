@@ -36,7 +36,7 @@ const SAFETY_ROWS: Array<{
   label: string;
   safeWhenTrue?: boolean;
 }> = [
-  { key: 'read_only_tools_only', label: 'Read-only tools only', safeWhenTrue: true },
+  { key: 'read_only_tools_only', label: 'Observation tools only', safeWhenTrue: true },
   { key: 'autonomous_remediation_executed', label: 'Autonomous remediation executed', safeWhenTrue: false },
   { key: 'auto_approved_recommendations', label: 'Auto-approved recommendations', safeWhenTrue: false },
   { key: 'human_review_required', label: 'Human review required', safeWhenTrue: true },
@@ -362,7 +362,7 @@ export function AuditTrace({ result }: { result: InvestigationResult }) {
           >
             <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold text-[#047857]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Read-only safety posture</span>
+              <span>Safety posture</span>
             </div>
             <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
               {SAFETY_ROWS.map((row) => {
@@ -389,7 +389,7 @@ export function AuditTrace({ result }: { result: InvestigationResult }) {
             <StageTraceSection traces={result.stage_traces} />
           </Section>
 
-          <Section title="Investigation plan" subtitle="Read-only operations planned and skipped sources.">
+          <Section title="Investigation plan" subtitle="Observation operations planned and skipped sources.">
             {!plan ? (
               <EmptyLine>No investigation plan was recorded (for example, triage exited early).</EmptyLine>
             ) : (
@@ -493,7 +493,7 @@ export function AuditTrace({ result }: { result: InvestigationResult }) {
             )}
           </Section>
 
-          <Section title="Tool calls" subtitle="Read-only evidence gateway calls and their outcomes.">
+          <Section title="Tool calls" subtitle="Evidence gateway calls and their outcomes.">
             <ToolCallsSection result={result} />
           </Section>
 

@@ -91,7 +91,7 @@ function RecommendationCard({
         {!recommendation.required_human_approval && (
           <p className="mt-3 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-[11px] leading-relaxed text-[#78350F]">
             Team B recorded <span className="font-mono-tabular font-semibold">required_human_approval=false</span> for
-            this recommendation. FALCON’s read-only policy still requires human review and approval before any action.
+            this recommendation. FALCON still requires human review and approval before any action.
           </p>
         )}
 

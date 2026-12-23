@@ -294,7 +294,7 @@ export function EnvTag({ env }: { env: Exclude<EnvironmentFilter, 'all'> }) {
         styles[env],
       )}
     >
-      {env}
+      {env === 'demo' ? 'Sandbox' : env}
     </span>
   );
 }
@@ -419,7 +419,7 @@ export function EmptyState({
 
 export function ErrorState({
   title = 'Unable to load telemetry data',
-  description = 'The simulated backend gateway returned an error. No production systems were affected. Retry to restore the demo view.',
+  description = 'The backend gateway returned an error. No production systems were affected. Retry to restore the view.',
   onRetry,
 }: {
   title?: string;

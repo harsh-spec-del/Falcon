@@ -99,7 +99,7 @@ export function PlatformLayersCard({
           neonColor: '#E599FF',
           nodeLabel: 'Case · INC-1042 Investigating',
           barPct: 50,
-          detail: `${activeIncidents} active of ${INCIDENTS.length} total demo incidents`,
+          detail: `${activeIncidents} active of ${INCIDENTS.length} total incidents`,
           target: 'incidents-logs',
         },
       ];
@@ -159,7 +159,7 @@ export function PlatformLayersCard({
           neonColor: '#2FFFD5',
           nodeLabel: 'Anomaly · Pool spike +20 pts',
           barPct: 54,
-          detail: 'Statistical drift signals detected in demo window',
+          detail: 'Statistical drift signals detected',
           target: 'live-monitoring',
         },
         {
@@ -218,7 +218,7 @@ export function PlatformLayersCard({
         neonColor: '#FFE8C2',
         nodeLabel: 'Node · gke-prod-a-node-02',
         barPct: 84,
-        detail: '3 clusters across production, staging, and demo sandbox.',
+        detail: '3 clusters across production, staging, and sandbox environments.',
         target: 'live-monitoring',
       },
       {
@@ -280,7 +280,7 @@ export function PlatformLayersCard({
           </span>
         </div>
         <span className="font-mono-tabular rounded-full border border-[#FBC3A2] bg-[#FEECC2]/65 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D3A2B]">
-          Illustrative · Demo Data
+          Illustrative · Scenario Data
         </span>
       </div>
 
@@ -394,7 +394,7 @@ export function PlatformLayersCard({
                 {activeLayer.label}
               </span>
               <span className="font-mono-tabular text-[10px] font-semibold text-[#785966]">
-                READ-ONLY
+                OBSERVABILITY
               </span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#4F3742]">{activeLayer.detail}</p>

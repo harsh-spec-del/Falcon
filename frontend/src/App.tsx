@@ -201,8 +201,6 @@ export function App() {
       activeAiSubView={activeAiSubView}
       onNavigate={handleNavigate}
       onNavigateAiSubView={handleNavigateAiSubView}
-      uiState={uiState}
-      onUiStateChange={setUiState}
       openIncidentsCount={openIncidentsCount}
       theme={theme}
       onToggleTheme={toggleTheme}

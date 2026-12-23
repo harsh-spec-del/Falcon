@@ -145,7 +145,7 @@ export function IncidentsLogs({
         <KpiCard
           label="Investigating"
           value={investigatingCount}
-          sublabel="Active read-only diagnosis"
+          sublabel="Active diagnosis"
           accentColor="#6366F1"
           valueTone="blue"
           icon={<Sparkles className="h-4 w-4 text-[#A84A71]" />}
@@ -410,7 +410,7 @@ function IncidentDetailPanel({
                 {incident.resolvedAt ? 'Resolved Time (UTC)' : 'Current Mode'}
               </p>
               <p className="font-mono-tabular mt-1 font-semibold text-[#2C1421]">
-                {incident.resolvedAt ? formatUtc(incident.resolvedAt) : 'Read-only monitoring'}
+                {incident.resolvedAt ? formatUtc(incident.resolvedAt) : 'Observability monitoring'}
               </p>
             </div>
           </div>
@@ -839,7 +839,7 @@ function LogsExplorer({ incident }: { incident: IncidentRecord }) {
                     <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#2C1421] p-4 text-[#F2DFD5]">
                       <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.1em] text-[#94A3B8]">
                         <span>Raw Log Payload · source: {log.source}</span>
-                        <span className="text-[#6EE7B7]">Redacted Read-Only Snapshot</span>
+                        <span className="text-[#6EE7B7]">Redacted Snapshot</span>
                       </div>
                       <pre className="font-mono-tabular text-[11.5px] leading-relaxed whitespace-pre-wrap">
                         {JSON.stringify(log.raw, null, 2)}

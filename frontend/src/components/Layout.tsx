@@ -3,20 +3,18 @@ import {
   Activity,
   ArrowRight,
   FileBarChart2,
-  FlaskConical,
   LayoutDashboard,
   Loader2,
   Menu,
   Moon,
   Network,
   Play,
-  ShieldCheck,
   Siren,
   Sun,
   Target,
   X,
 } from 'lucide-react';
-import type { AiSubView, NavModule, UiPreviewState } from '../types/falcon';
+import type { AiSubView, NavModule } from '../types/falcon';
 import { cn, DEMO_NOW_ISO, formatUtc } from '../utils/format';
 import { FalconSceneryFooter } from './ui/FalconSceneryFooter';
 
@@ -74,8 +72,6 @@ export function Layout({
   activeAiSubView,
   onNavigate,
   onNavigateAiSubView,
-  uiState,
-  onUiStateChange,
   openIncidentsCount,
   theme,
   onToggleTheme,
@@ -87,8 +83,6 @@ export function Layout({
   activeAiSubView: AiSubView;
   onNavigate: (mod: NavModule) => void;
   onNavigateAiSubView: (sub: AiSubView) => void;
-  uiState: UiPreviewState;
-  onUiStateChange: (state: UiPreviewState) => void;
   openIncidentsCount: number;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
@@ -215,19 +209,8 @@ export function Layout({
         })}
       </nav>
 
-      {/* Bottom Read-Only / Demo Context Card */}
       <div className="border-t border-[#FDF1E8] p-4">
-        <div className="rounded-2xl border border-[#F2DFD5] bg-[#FFFBF4] p-3.5">
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-[#047857]">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-            <span>Read-Only Advisory Mode</span>
-          </div>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-[#64748B]">
-            Investigates and summarizes telemetry only. No automatic remediation or write actions.
-          </p>
-        </div>
-        <div className="mt-3 flex items-center justify-between px-1 text-[10px] text-[#94A3B8]">
-          <span className="font-mono-tabular">UI v0.2 · DEMO</span>
+        <div className="px-1 text-right text-[10px] text-[#94A3B8]">
           <span className="font-mono-tabular">UTC</span>
         </div>
       </div>
@@ -291,28 +274,6 @@ export function Layout({
               <span className="xl:hidden">{simBusy ? 'Running...' : 'Simulate'}</span>
             </button>
 
-            {/* Preview UI State Switcher */}
-            <div
-              className="hidden items-center gap-0.5 rounded-full border border-[#F2DFD5] bg-[#FFFBF4] p-0.5 md:flex"
-              title="Preview dashboard states (Normal, Loading, Error)"
-            >
-              {(['normal', 'loading', 'error'] as UiPreviewState[]).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => onUiStateChange(st)}
-                  className={cn(
-                    'rounded-full px-2.5 py-1 text-[10px] font-semibold capitalize transition-colors cursor-pointer',
-                    uiState === st
-                      ? 'bg-[#2C1421] text-white'
-                      : 'text-[#64748B] hover:text-[#2C1421]',
-                  )}
-                >
-                  {st}
-                </button>
-              ))}
-            </div>
-
             {/* Light / Dark Mode Switcher */}
             <button
               type="button"
@@ -334,22 +295,13 @@ export function Layout({
               )}
             </button>
 
-            <span className="hidden items-center gap-1.5 rounded-lg border border-[#F2DFD5] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#334155] shadow-2xs sm:inline-flex">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
-              Read-only
-            </span>
-
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#A84A71] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_4px_12px_-4px_rgba(168,74,113,0.6)]">
-              <FlaskConical className="h-3 w-3" />
-              Demo Data
-            </span>
           </div>
         </header>
 
         {/* BigPanda-style Electric Cobalt Status Ribbon */}
         <div className="no-print flex items-center justify-center gap-2 bg-[#A84A71] px-4 py-1.5 text-center text-[11.5px] font-medium text-white">
           <span className="truncate">
-            <strong>{openIncidentsCount} active incidents</strong> under read-only observation using simulated demo telemetry.
+            <strong>{openIncidentsCount} active incidents</strong> under observation.
           </span>
           <button
             type="button"
@@ -373,7 +325,7 @@ export function Layout({
         <footer className="no-print border-t border-[#F2DFD5] bg-white px-4 py-3.5 text-[11px] text-[#64748B] sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
             <span>
-              <strong className="text-[#2C1421]">FALCON</strong> · Read-Only Incident Intelligence Platform · Simulated/demo data only (not live FedEx data).
+              <strong className="text-[#2C1421]">FALCON</strong> · Incident Intelligence Platform
             </span>
             <span className="font-mono-tabular">All timestamps in UTC</span>
           </div>

@@ -234,7 +234,7 @@ export function FalconSceneryFooter() {
               FALCON WATCH
             </text>
             <text x="10" y="18.5" fill="#2C1421" fontSize="7.8" fontWeight="700" fontFamily="Inter, sans-serif">
-              Read-only
+              Observability
             </text>
             <circle cx="67" cy="15.5" r="2.6" fill="#10B981" />
           </g>
@@ -334,7 +334,7 @@ export function FalconSceneryFooter() {
       {/* BigPanda-style wide-tracked mono caption */}
       <div className="falcon-scenery-caption bg-white/80 px-4 pb-4 pt-2 text-center">
         <p className="font-mono-tabular text-[10px] font-medium uppercase tracking-[0.2em] text-[#64748B]">
-          Falcon Playground · Read-only telemetry across every layer · Click sky to soar
+          Falcon Playground · Telemetry across every layer · Click sky to soar
           {boostCount > 0 && (
             <span className="ml-2 text-[#A84A71]">· Boost ×{boostCount}</span>
           )}

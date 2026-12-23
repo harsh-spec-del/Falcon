@@ -354,7 +354,7 @@ export function LiveMonitoring({
               <option value="all">All Environments</option>
               <option value="production">Production</option>
               <option value="staging">Staging</option>
-              <option value="demo">Demo Sandbox</option>
+              <option value="demo">Sandbox</option>
             </select>
           </label>
         </div>
@@ -491,7 +491,7 @@ export function LiveMonitoring({
                       </span>
                       <div>
                         <h3 className="text-sm font-semibold text-[#2C1421]">{ch.title}</h3>
-                        <p className="text-[11px] text-[#64748B]">Simulated demo series (UTC)</p>
+                        <p className="text-[11px] text-[#64748B]">Simulated series (UTC)</p>
                       </div>
                     </div>
                     <p className="font-display tabular-nums text-xl font-bold text-[#2C1421]">
@@ -893,7 +893,7 @@ function ServiceDetailDrawer({
             <div className="mt-3 rounded-xl border border-[#F2DFD5] bg-[#FDF1E8] p-4">
               {renderServiceMetricsCell(service)}
               <p className="font-mono-tabular mt-2 text-[10.5px] text-[#64748B]">
-                Last updated: {formatUtc(service.lastUpdated)} · Read-only telemetry
+                Last updated: {formatUtc(service.lastUpdated)} · Telemetry
               </p>
             </div>
           </div>
