@@ -1,10 +1,43 @@
 # FALCON - FedEx Autonomous Log & Condition Observer Network
 
+## Live deployment & judging guide
+
+### Live links
+
+| What to open | Link |
+| --- | --- |
+| Frontend (web app) | [https://falcon4fedex.web.app](https://falcon4fedex.web.app) |
+| Backend API | [https://falcon-3yl7.onrender.com](https://falcon-3yl7.onrender.com) |
+| API health check | [https://falcon-3yl7.onrender.com/health](https://falcon-3yl7.onrender.com/health) |
+| Live signals | [View the latest 10 signals](https://falcon-3yl7.onrender.com/api/v1/signals?limit=10) |
+| Source repository | [https://github.com/harsh-spec-del/Falcon](https://github.com/harsh-spec-del/Falcon) |
+
+### Tech stack & hosting
+
+- **Frontend:** React and Vite, hosted on Firebase Hosting.
+- **Backend:** FastAPI and Python 3.12 in Docker, hosted on Render.
+- **Database:** PostgreSQL, hosted on Neon.
+- **Browser access:** the backend allows requests from the live Firebase site.
+
+### Notes for judges
+
+**If the investigation says “Adapter unavailable”:** A browser ad blocker or privacy setting may be blocking the connection to the backend (`ERR_BLOCKED_BY_CLIENT`). Pause the blocker or turn off browser shields for the FALCON site, or try a standard browser session without strict tracking protection.
+
+**If the backend is slow or appears offline:** The free Render service may sleep after 15 minutes without activity. Its first response can take 30–60 seconds. Open the [health check](https://falcon-3yl7.onrender.com/health), wait for a response, then refresh the frontend (Ctrl+Shift+R on Windows/Linux or Cmd+Shift+R on macOS).
+
+**If signals do not load on your network:** Some campus or workplace networks block `.onrender.com` sites. Try a mobile hotspot or another network.
+
+### Quick verification
+
+1. Open [the live signals endpoint](https://falcon-3yl7.onrender.com/api/v1/signals?limit=10) and confirm it returns JSON.
+2. Open the [FALCON web app](https://falcon4fedex.web.app). If needed, disable ad blockers or privacy shields for this site.
+3. Go to **AI Investigation** and confirm it connects to the live backend.
+
+## Or try it locally with Docker
+
 FALCON is a demo application that helps an operations team explore a reported service problem. It accepts a fault report, saves it, and creates an investigation with possible causes, supporting evidence, and suggested next steps.
 
-> **In short:** send in a sample fault, view it in the dashboard, and run an investigation. The demo uses made-up data and does not connect to real company systems or fix anything automatically.
-
-## Install and start
+> **In short:** send in a sample fault, view it in the dashboard, and run an investigation. The local demo uses made-up data and does not connect to real company systems or fix anything automatically.
 
 ### What you need
 
@@ -13,7 +46,7 @@ FALCON is a demo application that helps an operations team explore a reported se
 
 You do **not** need to install Python, Node.js, or PostgreSQL to run the full demo with Docker.
 
-### Start FALCON
+### Start FALCON locally
 
 Open a terminal in the project folder that contains `docker-compose.yml`, then run:
 
