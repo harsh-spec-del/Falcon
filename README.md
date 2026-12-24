@@ -1,121 +1,111 @@
-﻿# FALCON
+# FALCON - FedEx Autonomous Log & Condition Observer Network
 
-Autonomous Incident Intelligence & Root-Cause Analysis platform (demo stack).
+FALCON is a demo application that helps an operations team explore a reported service problem. It accepts a fault report, saves it, and creates an investigation with possible causes, supporting evidence, and suggested next steps.
 
-This repository runs a complete 4-service Docker Compose setup:
-- **PostgreSQL**: persistent storage for ingested signals and investigation results
-- **Backend (FastAPI)**: signal ingestion + investigation orchestration API
-- **Frontend (React/Vite)**: operations UI (shows real ingested signals + AI investigation workflow)
-- **Simulator (FastAPI)**: control panel to inject fault signals into the backend
+> **In short:** send in a sample fault, view it in the dashboard, and run an investigation. The demo uses made-up data and does not connect to real company systems or fix anything automatically.
 
-## One-Command Startup (Judge Flow)
+## Install and start
 
-From the repository root:
+### What you need
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running. Docker Desktop includes Docker Compose.
+- This project downloaded and unzipped on your computer.
+
+You do **not** need to install Python, Node.js, or PostgreSQL to run the full demo with Docker.
+
+### Start FALCON
+
+Open a terminal in the project folder that contains `docker-compose.yml`, then run:
 
 ```bash
 docker compose up --build
 ```
 
-That is the only command needed. On startup the backend automatically waits for PostgreSQL and runs:
+The first start may take a few minutes while Docker downloads and builds the app. Keep this terminal open while using FALCON. When the services have started, open:
 
-```bash
-alembic upgrade head
-```
+| What to open | Address | What it is |
+| --- | --- | --- |
+| FALCON dashboard | [http://localhost:5173](http://localhost:5173) | Main app and investigation screens |
+| Fault simulator | [http://localhost:8001](http://localhost:8001) | Form for sending a sample fault |
+| API and interactive docs | [http://localhost:8000/docs](http://localhost:8000/docs) | Optional view of the app's endpoints |
+| Health check | [http://localhost:8000/health](http://localhost:8000/health) | Confirms the backend is responding |
 
-before launching the API server (no manual migration commands required).
+On Windows, you can use PowerShell or Command Prompt. The same `docker compose` command works on macOS and Linux.
 
-## Service URLs
+### Stop or restart
 
-- Frontend UI: http://localhost:5173
-- Backend API (Swagger): http://localhost:8000/docs
-- Backend health: http://localhost:8000/health
-- Simulator control panel: http://localhost:8001
-- PostgreSQL: `localhost:5432` (service name in Docker network: `postgres`)
+- Stop the running app with **Ctrl+C** in the terminal, then run `docker compose down`.
+- Start it again with `docker compose up`.
+- To rebuild after changing project files, run `docker compose up --build`.
 
-### Default DB credentials (Docker Compose defaults)
-- DB: `falcon`
-- User: `falcon`
-- Password: `falcon_dev_password`
+## Try the demo: from fault to investigation
 
-You can override via environment variables: `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `LLM_PROVIDER`.
+1. **Start the app** using the command above.
+2. **Send a sample fault.** Open [the simulator](http://localhost:8001), choose a fault type, and click **Inject Fault & Send to FALCON**. The simulator sends a made-up service problem to FALCON.
+3. **Find the fault in the dashboard.** Open [the FALCON dashboard](http://localhost:5173) and look at **Overview**. The submitted signals are saved in the demo database and appear in the live signals list. You can also use **Simulate Random Workflow** in the header to create another sample.
+4. **Run an investigation.** Open **AI Investigation** in the sidebar. Select the signal you just sent, then choose **Run demo investigation**.
+5. **Review the result.** Explore the summary, possible causes, evidence, cause analysis, recommendations, and report. Recommendations are suggestions for a person to review; FALCON does not carry them out.
 
-## End-to-End Demo Flow (Recommended)
+The first investigation can take a little time. The **AI Investigation** screen needs the backend to be running and does not silently replace a failed request with sample results.
 
-1. **Start the stack**
-   ```bash
-   docker compose up --build
-   ```
+## What you can explore
 
-2. **Open the simulator**: http://localhost:8001  
-   - Click **Inject Fault & Send to FALCON**.
-   - The simulator POSTs a signal to the backend (`POST /api/v1/signals`).
+- **Overview:** recent ingested signals and a summary of the demo.
+- **Live Monitoring, Incidents & Logs, and Reports:** dashboard previews for exploring the experience. Some content in these areas is sample interface data, not a live connection to monitoring systems.
+- **AI Investigation:** an investigation based on a signal stored in the demo database. It displays the findings and lets you download the investigation report as a Markdown file.
+- **API docs:** optional endpoint reference at [localhost:8000/docs](http://localhost:8000/docs).
 
-3. **Open the frontend**: http://localhost:5173  
-   - The **Overview** page shows **Live Ingested Signals (PostgreSQL)** (real API data from `/api/v1/signals`).
-   - You should see the injected signal(s) appear in the table.
+## Important notes
 
-4. **Run an AI investigation**
-   - Go to **AI Investigation** in the sidebar.
-   - The backend exposes ingested signals as selectable scenarios (`GET /api/v1/scenarios`).
-   - Select a signal/scenario and click **Run demo investigation** (or submit a custom signal).
-   - The backend runs the Team B orchestrator against PostgreSQL evidence and persists the investigation package.
+- **This is a demo, not a production service.** Do not use it to make decisions about real incidents or send it confidential information.
+- **The faults are synthetic.** The simulator creates examples such as high latency, database connection problems, error spikes, and high memory use. FALCON does not connect to real company systems.
+- **Investigation results are illustrative.** The current investigation endpoint uses a built-in deterministic demo provider; it does not require an AI service key. Treat possible causes and suggested actions as examples, not verified diagnoses.
+- **No automatic fixes.** The workflow is read-only. It records investigation results and does not change services or infrastructure.
+- **Some dashboard areas are previews.** Only the signal ingestion and investigation flow described above is connected to the demo backend; other dashboard screens may show sample data.
 
-5. **Inspect API data (optional)**
-   - Swagger: http://localhost:8000/docs
-   - Signals: `GET http://localhost:8000/api/v1/signals`
-   - Investigations: `GET http://localhost:8000/api/v1/investigations`
+### Reset the saved demo data
 
-## What Was Fixed / Demo Notes
-
-- **Alembic is now automatic**: backend container entrypoint runs `alembic upgrade head` before `uvicorn`.
-- **Schema ownership conflict removed**: `backend/init.sql` is no longer mounted into Postgres init directory by `docker-compose.yml` (Alembic owns the schema).
-- **Frontend now shows real ingested signals**: Overview reads `/api/v1/signals` from the backend and displays live PostgreSQL-ingested simulator signals.
-- **AI Investigation wired to live backend**: frontend uses `VITE_API_BASE_URL` (defaults to `http://localhost:8000`) and backend provides `/health`, `/api/v1/scenarios`, `/api/v1/investigations/demo`, and `/api/v1/investigations`.
-
-## Local Development (without Docker)
-
-### Backend
-```bash
-cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-# set DATABASE_URL / POSTGRES_* env vars, then:
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
-```
-
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Simulator
-```bash
-cd simulator
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn simulator:app --reload --port 8001
-```
-
-## Resetting the Demo Database
-
-To wipe Postgres data and re-run migrations from scratch:
+To erase the demo database and start fresh, run:
 
 ```bash
 docker compose down -v
 docker compose up --build
 ```
 
-## Simulate Random Workflow (in-app)
+The `-v` option permanently removes FALCON's saved Docker database volume. Use it only when you want to delete the demo signals and investigations.
 
-From the frontend at http://localhost:5173, click the **Simulate Random Workflow** button in the top header. This generates a realistic fault signal (random service, fault type, severity, timestamp, and descriptive summary) and POSTs it to the backend via `POST /api/v1/signals`. A confirmation toast/badge displays the created `signal_id`, and the **Overview** signals list refreshes immediately so the new row appears without requiring a manual page reload. The **AI Investigation** scenarios list (if currently mounted) also updates to include the new signal as a selectable scenario.
+### If something does not open
 
-## Safety / Scope
+- Check that Docker Desktop is running and that `docker compose up --build` has finished starting the services.
+- Keep the terminal running; closing it stops the app.
+- If Docker reports that a port is already in use, close the other app using port `5173`, `8000`, `8001`, or `5432`, then try again.
+- If a service failed during its first start, press **Ctrl+C** and run `docker compose up --build` again.
 
-- Read-only investigation workflow (no remediation execution).
-- Simulator generates synthetic signals for demo purposes.
-- This is a hackathon/demo environment, not production-hardened.
+## Optional: run without Docker
+
+The full demo is easiest to run with Docker. For separate local development, start a PostgreSQL database and configure the backend's database settings first. Then, in separate terminals:
+
+```powershell
+# Backend (from the backend folder)
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --reload --port 8000
+```
+
+```powershell
+# Frontend (from the frontend folder)
+npm install
+npm run dev
+```
+
+```powershell
+# Simulator (from the simulator folder)
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn simulator:app --reload --port 8001
+```
+
+The frontend expects the backend at `http://localhost:8000` by default. Local setup requires the usual tools for each part of the app (Python, Node.js with npm, and PostgreSQL); the Docker setup above avoids installing them separately.
