@@ -320,7 +320,10 @@
 [data-theme="dark"] .bg-\[\#FEF5ED\],
 [data-theme="dark"] .bg-\[\#FFFDF9\],
 [data-theme="dark"] .bg-\[\#FFF8F4\],
-[data-theme="dark"] .bg-\[\#F9ECE4\] {
+[data-theme="dark"] .bg-\[\#F9ECE4\],
+[data-theme="dark"] .bg-\[\#FAFBFD\],
+[data-theme="dark"] .bg-\[\#F8FAFC\],
+[data-theme="dark"] .bg-\[\#F5F8FF\] {
   background-color: #2A1522 !important;
 }
 
@@ -416,14 +419,16 @@
 [data-theme="dark"] .border-\[\#FDE68A\] { border-color: rgba(245, 158, 11, 0.35) !important; }
 [data-theme="dark"] .border-\[\#BFDBFE\] { border-color: rgba(59, 130, 246, 0.35) !important; }
 
-/* Inputs & Selects */
+/* Inputs, Selects & Textareas */
 [data-theme="dark"] input,
-[data-theme="dark"] select {
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
   background-color: #2D1724 !important;
   color: #FFF6F0 !important;
   border-color: rgba(251, 195, 162, 0.22) !important;
 }
-[data-theme="dark"] input::placeholder {
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
   color: #A88795 !important;
 }
 

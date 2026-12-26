@@ -32,7 +32,7 @@ export const EMPTY_CUSTOM_FORM: CustomFormState = {
 };
 
 const INPUT_CLASS =
-  'w-full rounded-xl border bg-white px-3 py-2 text-xs text-[#0D121F] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#0038FF]/15 disabled:cursor-not-allowed disabled:bg-[#F8FAFC]';
+  'w-full rounded-xl border bg-white px-3 py-2 text-xs text-[#2C1421] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#A84A71]/15 focus:border-[#A84A71] disabled:cursor-not-allowed disabled:bg-[#F8FAFC]';
 
 function Field({
   id,
@@ -105,23 +105,23 @@ export function InvestigationLauncher({
       {/* One-click scenario                                                  */}
       {/* ------------------------------------------------------------------ */}
       <section className="card-surface flex flex-col overflow-hidden">
-        <div className="h-1.5 w-full bg-[#0038FF]" />
+        <div className="h-1.5 w-full bg-[#A84A71]" />
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C7D7FE] bg-[#EBF0FF] text-[#0038FF]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FBC3A2] bg-[#FCECF0] text-[#A84A71]">
               <FlaskConical className="h-5 w-5" />
             </span>
             <div>
-              <p className="eyebrow text-[#0038FF]">Option A · One-click scenario</p>
-              <h2 className="font-display mt-1 text-lg font-bold text-[#0D121F]">
-                Run a Team B development scenario
+              <p className="eyebrow text-[#A84A71]">Option A · One-click scenario</p>
+              <h2 className="font-display mt-1 text-lg font-bold text-[#2C1421]">
+                Run an ingested signal investigation
               </h2>
             </div>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-[#64748B]">
             Executes Team B’s real <span className="font-mono-tabular">InvestigationOrchestrator</span> on a
-            registered development fixture (fixture evidence gateway + scripted mock LLM responses). No live
-            production data is touched.
+            live ingested signal stored in PostgreSQL (read-only evidence gateway + deterministic mock LLM).
+            No production systems are modified.
           </p>
 
           <div className="mt-4 flex-1">
@@ -165,26 +165,26 @@ export function InvestigationLauncher({
                         aria-checked={selected}
                         onClick={() => onSelectScenario(scenario.id)}
                         className={cn(
-                          'flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer',
+                          'flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer',
                           selected
-                            ? 'border-[#0038FF] bg-[#F5F8FF] ring-2 ring-[#0038FF]/10'
-                            : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]',
+                            ? 'incident-item-selected border-[#A84A71] bg-[#FCECF0] ring-2 ring-[#A84A71]/15'
+                            : 'border-[#F2DFD5] bg-white hover:border-[#E6C7BA] hover:bg-[#FDF1E8]',
                         )}
                       >
                         <span
                           className={cn(
                             'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border',
-                            selected ? 'border-[#0038FF] bg-[#0038FF]' : 'border-[#CBD5E1] bg-white',
+                            selected ? 'border-[#A84A71] bg-[#A84A71]' : 'border-[#E6C7BA] bg-white',
                           )}
                           aria-hidden="true"
                         >
                           {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="font-mono-tabular block text-[10.5px] font-bold text-[#0038FF]">
+                          <span className="font-mono-tabular block text-[10.5px] font-bold text-[#A84A71]">
                             {scenario.id}
                           </span>
-                          <span className="mt-0.5 block text-[13px] font-semibold leading-snug text-[#0D121F]">
+                          <span className="mt-0.5 block text-[13px] font-semibold leading-snug text-[#2C1421]">
                             {scenario.title}
                           </span>
                           <span className="mt-1 block text-[11.5px] leading-relaxed text-[#64748B]">
@@ -197,7 +197,7 @@ export function InvestigationLauncher({
                 </div>
 
                 {selectedScenario && (
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] p-3.5">
+                  <div className="rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] p-3.5">
                     <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#64748B]">
                       What this scenario will run
                     </p>
@@ -265,7 +265,7 @@ export function InvestigationLauncher({
             type="button"
             onClick={onSubmitDemo}
             disabled={!serviceReady || scenariosLoading || !selectedScenario}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0038FF] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,56,255,0.8)] transition-colors hover:bg-[#002ED6] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#A84A71] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(168,74,113,0.75)] transition-colors hover:bg-[#8C385B] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:shadow-none cursor-pointer"
           >
             <Play className="h-3.5 w-3.5" />
             Run investigation
@@ -277,15 +277,15 @@ export function InvestigationLauncher({
       {/* Custom investigation form                                           */}
       {/* ------------------------------------------------------------------ */}
       <section className="card-surface flex flex-col overflow-hidden">
-        <div className="h-1.5 w-full bg-[#0A0F24]" />
+        <div className="h-1.5 w-full bg-[#2C1421]" />
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0A0F24]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F2DFD5] bg-[#FFFBF4] text-[#2C1421]">
               <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <p className="eyebrow text-[#475569]">Option B · Custom investigation</p>
-              <h2 className="font-display mt-1 text-lg font-bold text-[#0D121F]">
+              <p className="eyebrow text-[#64748B]">Option B · Custom investigation</p>
+              <h2 className="font-display mt-1 text-lg font-bold text-[#2C1421]">
                 Submit a normalized signal
               </h2>
             </div>
@@ -510,7 +510,7 @@ export function InvestigationLauncher({
             <button
               type="submit"
               disabled={!serviceReady}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0A0F24] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#0038FF] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] cursor-pointer"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2C1421] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#A84A71] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] cursor-pointer"
             >
               <Play className="h-3.5 w-3.5" />
               Run custom investigation
