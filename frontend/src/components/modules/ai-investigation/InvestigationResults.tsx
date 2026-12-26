@@ -170,7 +170,7 @@ export function InvestigationResults({
           className={cn(
             'h-1.5 w-full',
             result.status === 'COMPLETED'
-              ? 'bg-[#0038FF]'
+              ? 'bg-[#A84A71]'
               : result.status === 'FAILED'
                 ? 'bg-[#DC2626]'
                 : result.status === 'EARLY_EXIT'
@@ -182,8 +182,8 @@ export function InvestigationResults({
         <div className="p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="eyebrow text-[#0038FF]">Investigation Package · Team B Orchestrator</p>
-              <h2 className="font-display mt-1.5 max-w-4xl text-lg font-bold leading-snug text-[#0D121F] sm:text-xl">
+              <p className="eyebrow text-[#A84A71]">Investigation Package · Team B Orchestrator</p>
+              <h2 className="font-display mt-1.5 max-w-4xl text-lg font-bold leading-snug text-[#2C1421] sm:text-xl">
                 {result.incident_summary}
               </h2>
             </div>
@@ -192,8 +192,8 @@ export function InvestigationResults({
                 className={cn(
                   'font-mono-tabular inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide',
                   runMeta.mode === 'demo'
-                    ? 'border-[#C7D7FE] bg-[#EBF0FF] text-[#0038FF]'
-                    : 'border-[#CBD5E1] bg-[#F1F5F9] text-[#334155]',
+                    ? 'border-[#FBC3A2] bg-[#FCECF0] text-[#A84A71]'
+                    : 'border-[#F2DFD5] bg-[#FFFBF4] text-[#475569]',
                 )}
               >
                 {runMeta.mode === 'demo' ? 'One-click scenario' : 'Custom signal'}
@@ -201,7 +201,7 @@ export function InvestigationResults({
               <button
                 type="button"
                 onClick={onNewInvestigation}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#0D121F] transition-colors hover:border-[#0038FF] hover:text-[#0038FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0038FF]/30 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6C7BA] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#2C1421] transition-colors hover:border-[#A84A71] hover:text-[#A84A71] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A84A71]/30 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New investigation
@@ -297,7 +297,7 @@ export function InvestigationResults({
         data-testid="qualitative-badge-cards"
       >
         <div className="card-surface relative overflow-hidden p-5" data-testid="badge-card-classification-confidence">
-          <span className="absolute inset-x-0 top-0 h-[3px] bg-[#0038FF]" aria-hidden="true" />
+          <span className="absolute inset-x-0 top-0 h-[3px] bg-[#A84A71]" aria-hidden="true" />
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#64748B]">
@@ -386,10 +386,10 @@ export function InvestigationResults({
                   onClick={() => setActiveTab(tab.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-[11.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0038FF]/35 cursor-pointer',
+                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-[11.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#A84A71]/35 cursor-pointer',
                     active
-                      ? 'border-[#0038FF] text-[#0038FF]'
-                      : 'border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0D121F]',
+                      ? 'border-[#A84A71] text-[#A84A71]'
+                      : 'border-transparent text-[#64748B] hover:border-[#E6C7BA] hover:text-[#2C1421]',
                   )}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -398,7 +398,7 @@ export function InvestigationResults({
                     <span
                       className={cn(
                         'font-mono-tabular inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[9.5px] font-bold',
-                        active ? 'bg-[#EBF0FF] text-[#0038FF]' : 'bg-[#F1F5F9] text-[#64748B]',
+                        active ? 'bg-[#FCECF0] text-[#A84A71]' : 'bg-[#F1F5F9] text-[#64748B]',
                         tab.id === 'evidence-gaps' &&
                           tab.count > 0 &&
                           result.evidence_gaps.some((gap) => gap.is_critical) &&

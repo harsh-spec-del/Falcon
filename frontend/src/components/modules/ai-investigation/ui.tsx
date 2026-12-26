@@ -280,9 +280,9 @@ export interface CausalLinkStyle {
 export const CAUSAL_LINK_STYLES: Record<CausalLinkType, CausalLinkStyle> = {
   CAUSAL: {
     label: 'CAUSAL',
-    color: '#0038FF',
+    color: '#A84A71',
     dashed: false,
-    badgeClass: 'bg-[#EBF0FF] text-[#0038FF] border-[#C7D7FE]',
+    badgeClass: 'bg-[#FCECF0] text-[#A84A71] border-[#FBC3A2]',
   },
   CONTRIBUTING: {
     label: 'CONTRIBUTING',
@@ -319,7 +319,7 @@ export function IdChip({
 }) {
   const toneClass = {
     default: 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]',
-    blue: 'border-[#C7D7FE] bg-[#EBF0FF] text-[#0038FF]',
+    blue: 'border-[#FBC3A2] bg-[#FCECF0] text-[#A84A71]',
     green: 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]',
     red: 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]',
     amber: 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]',

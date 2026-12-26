@@ -392,16 +392,33 @@
   border-color: rgba(251, 195, 162, 0.12) !important;
 }
 
-/* Semantic Status Badges tuned for crisp dark readability */
-[data-theme="dark"] .bg-\[\#ECFDF5\] { background-color: rgba(16, 185, 129, 0.16) !important; }
-[data-theme="dark"] .bg-\[\#FEF2F2\] { background-color: rgba(239, 68, 68, 0.18) !important; }
+/* Semantic Status Badges & AI Investigation panels tuned for crisp dark readability */
+[data-theme="dark"] .bg-\[\#ECFDF5\],
+[data-theme="dark"] .bg-\[\#F0FDF9\],
+[data-theme="dark"] .bg-\[\#F6FEFB\],
+[data-theme="dark"] .bg-\[\#D1FAE5\] { background-color: rgba(16, 185, 129, 0.16) !important; }
+[data-theme="dark"] .bg-\[\#FEF2F2\],
+[data-theme="dark"] .bg-\[\#FFF8F8\],
+[data-theme="dark"] .bg-\[\#FEE2E2\] { background-color: rgba(239, 68, 68, 0.18) !important; }
 [data-theme="dark"] .bg-\[\#FFF7ED\] { background-color: rgba(249, 115, 22, 0.18) !important; }
 [data-theme="dark"] .bg-\[\#FFFBEB\] { background-color: rgba(245, 158, 11, 0.18) !important; }
 [data-theme="dark"] .bg-\[\#EFF6FF\] { background-color: rgba(59, 130, 246, 0.18) !important; }
+[data-theme="dark"] .bg-\[\#EBF0FF\],
+[data-theme="dark"] .bg-\[\#E0E7FF\],
+[data-theme="dark"] .bg-\[\#F5F7FF\] { background-color: rgba(168, 74, 113, 0.22) !important; }
 [data-theme="dark"] .bg-\[\#F1F5F9\] { background-color: rgba(148, 163, 184, 0.18) !important; }
 [data-theme="dark"] .bg-\[\#EEF2FF\] { background-color: rgba(99, 102, 241, 0.2) !important; }
 [data-theme="dark"] .bg-\[\#F0F9FF\] { background-color: rgba(14, 165, 233, 0.18) !important; }
-[data-theme="dark"] .bg-\[\#FAF5FF\] { background-color: rgba(168, 85, 247, 0.18) !important; }
+[data-theme="dark"] .bg-\[\#FAF5FF\],
+[data-theme="dark"] .bg-\[\#F5F3FF\] { background-color: rgba(168, 85, 247, 0.18) !important; }
+
+[data-theme="dark"] .text-\[\#0038FF\],
+[data-theme="dark"] .hover\:text-\[\#0038FF\]:hover { color: #F6A8BA !important; }
+[data-theme="dark"] .border-\[\#0038FF\],
+[data-theme="dark"] .border-\[\#C7D7FE\] { border-color: rgba(246, 168, 186, 0.45) !important; }
+[data-theme="dark"] .border-\[\#DDD6FE\] { border-color: rgba(168, 85, 247, 0.35) !important; }
+[data-theme="dark"] .bg-\[\#0038FF\] { background-color: #A84A71 !important; }
+[data-theme="dark"] .text-\[\#6D28D9\] { color: #D8B4FE !important; }
 
 [data-theme="dark"] .text-\[\#047857\] { color: #6EE7B7 !important; }
 [data-theme="dark"] .text-\[\#064E3B\] { color: #A7F3D0 !important; }
