@@ -299,6 +299,7 @@
 [data-theme="dark"] .bg-white\/88:not(svg *),
 [data-theme="dark"] .bg-white\/80:not(svg *),
 [data-theme="dark"] .bg-white\/75:not(svg *),
+[data-theme="dark"] .bg-white\/70:not(svg *),
 [data-theme="dark"] .bg-white\/60:not(svg *) {
   background-color: #2A1522 !important;
 }
